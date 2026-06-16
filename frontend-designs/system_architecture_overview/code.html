@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Architecture Overview | OrderFlow Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#cbdbf5",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-secondary-container": "#00714d",
+                    "tertiary-container": "#3c2300",
+                    "on-surface-variant": "#45474c",
+                    "on-secondary-fixed": "#002113",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c5c6cd",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-primary-container": "#8590a6",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed": "#111c2d",
+                    "surface-container-high": "#dce9ff",
+                    "error": "#ba1a1a",
+                    "secondary": "#006c49",
+                    "primary-container": "#1e293b",
+                    "inverse-primary": "#bcc7de",
+                    "background": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "primary": "#091426",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface": "#f8f9ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-container-low": "#eff4ff",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "on-primary": "#ffffff",
+                    "outline": "#75777d",
+                    "primary-fixed-dim": "#bcc7de",
+                    "on-background": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#545f73",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "tertiary": "#201100",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "primary-fixed": "#d8e3fb",
+                    "on-tertiary-container": "#c88000",
+                    "on-surface": "#0b1c30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "4px",
+                    "lg": "4px",
+                    "xl": "8px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "md": "24px",
+                    "sm": "16px",
+                    "xs": "8px",
+                    "max-width": "1280px",
+                    "margin": "32px",
+                    "xl": "64px",
+                    "lg": "40px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .architecture-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+        .status-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .flow-line { height: 2px; background: linear-gradient(90deg, #1e293b 50%, transparent 50%); background-size: 8px 100%; animation: flow 20s linear infinite; }
+        @keyframes flow { from { background-position: 0 0; } to { background-position: 100% 0; } }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); border: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-primary-container border-b border-outline-variant dark:border-outline z-50 flex justify-between items-center px-margin h-16 w-full flat no shadows">
+<div class="flex items-center gap-xs">
+<span class="text-headline-md font-headline-md text-primary dark:text-primary-fixed-dim">OrderFlow Pro</span>
+<span class="ml-4 px-2 py-0.5 rounded bg-surface-container text-label-sm text-primary uppercase tracking-widest">Admin Terminal</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<nav class="flex gap-md">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary font-body-md text-body-md py-4" href="#">Architecture</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-on-primary-fixed-variant transition-colors font-body-md text-body-md py-4 px-2" href="#">Services</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-on-primary-fixed-variant transition-colors font-body-md text-body-md py-4 px-2" href="#">Logs</a>
+</nav>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary cursor-pointer">help</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">settings</span>
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJH--zUtIbnsWiHKv6t6KRQ2ebzb8pGPZkcmpXvmzUMTXAkVg1WoKASd5YRCvkjU5vXUoFVSwehWwwfas7xm2QF1lUkpoUe1SuTzHPqWpAezgQ9ctga8WI8M8HE9d3nGu7Yc8qE_GNoK0vE8k8BEvfzz0C3IT3I99eHII2DJfVgblLlKLoIqnOeCbZg0gioj1ErY-WdrUq-ORb523n1G7lckF4ttNygmgzhW8JNVaepAJ3wpRL_jEVfGuCjFsqR_sP77-3WR3MHOQ"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col pt-16 pb-4 px-4 z-40 hidden lg:flex">
+<div class="flex items-center gap-sm mb-8 px-2">
+<div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim">System Operator</p>
+<p class="text-xs text-on-surface-variant">Admin Terminal</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-sm px-3 py-2 text-primary dark:text-primary-fixed-dim font-bold bg-surface-container-high dark:bg-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-md text-label-md">Kitchen</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">moped</span>
+<span class="font-label-md text-label-md">Delivery</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span class="font-label-md text-label-md">Monitoring</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 p-gutter max-w-max-width mx-auto">
+<header class="mb-lg">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary">System Architecture Overview</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Real-time infrastructure health and request flow analysis.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-primary text-white px-md py-xs rounded flex items-center gap-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                        RE-SYNC NODES
+                    </button>
+<button class="bg-white border border-outline-variant text-primary px-md py-xs rounded font-label-md text-label-md">
+                        EXPORT ARCHITECTURE
+                    </button>
+</div>
+</div>
+</header>
+<!-- Central Architecture Diagram -->
+<section class="mb-lg">
+<div class="bg-white border border-outline-variant p-lg rounded-xl overflow-x-auto">
+<h2 class="font-headline-md text-headline-md mb-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+                    Request Life-Cycle Flow
+                </h2>
+<div class="flex items-center gap-xs min-w-[1000px]">
+<!-- React Frontend -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-20 h-20 bg-surface-container-low border-2 border-primary rounded-xl flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary scale-150">javascript</span>
+</div>
+<p class="font-label-md text-label-md text-primary">React Web</p>
+</div>
+<div class="w-12 flow-line opacity-30"></div>
+<!-- Order Service -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-20 h-20 bg-surface-container-low border-2 border-primary rounded-xl flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary scale-150">shopping_cart</span>
+</div>
+<p class="font-label-md text-label-md text-primary">Order Service</p>
+</div>
+<div class="w-12 flow-line opacity-30"></div>
+<!-- ActiveMQ -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-20 h-20 bg-surface-container-high border-2 border-secondary rounded-xl flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-secondary scale-150">swap_calls</span>
+</div>
+<p class="font-label-md text-label-md text-secondary">ActiveMQ</p>
+<span class="text-[10px] text-secondary-container bg-secondary px-1 rounded">order.created</span>
+</div>
+<div class="w-12 flow-line opacity-30"></div>
+<!-- Camunda -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-24 h-24 bg-primary-container border-2 border-primary rounded-xl flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-white scale-[2]">schema</span>
+</div>
+<p class="font-label-md text-label-md text-primary">Camunda Engine</p>
+</div>
+<div class="w-12 flow-line opacity-30"></div>
+<!-- Parallel Services -->
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-xs">
+<div class="w-16 h-16 bg-surface-container border border-outline-variant rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">payments</span>
+</div>
+<span class="text-xs text-on-surface-variant">Payment</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-16 h-16 bg-surface-container border border-outline-variant rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">soup_kitchen</span>
+</div>
+<span class="text-xs text-on-surface-variant">Kitchen</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-16 h-16 bg-surface-container border border-outline-variant rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">delivery_dining</span>
+</div>
+<span class="text-xs text-on-surface-variant">Delivery</span>
+</div>
+</div>
+<div class="w-12 flow-line opacity-30"></div>
+<!-- Delivered -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-20 h-20 bg-secondary-container border-2 border-secondary rounded-full flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-on-secondary-container scale-150">task_alt</span>
+</div>
+<p class="font-label-md text-label-md text-secondary">Delivered</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Monitoring Grid -->
+<div class="bento-grid">
+<!-- Service Health Grid -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-xl p-md">
+<h3 class="font-label-md text-label-md text-primary mb-md uppercase tracking-wider">Microservice Health Matrix</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+<!-- Service Card -->
+<div class="p-sm bg-background border border-outline-variant rounded-lg">
+<div class="flex justify-between items-start mb-xs">
+<span class="material-symbols-outlined text-primary">hub</span>
+<span class="flex h-2 w-2 rounded-full bg-secondary status-pulse"></span>
+</div>
+<p class="font-label-md text-label-md text-primary">Order Svc</p>
+<div class="mt-2 space-y-1">
+<p class="text-[10px] text-on-surface-variant flex justify-between">UPTIME <span>99.9%</span></p>
+<p class="text-[10px] text-on-surface-variant flex justify-between">BUILD <span>v2.4.1</span></p>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden mt-2">
+<div class="bg-secondary h-full w-[99%]"></div>
+</div>
+</div>
+</div>
+<!-- Service Card -->
+<div class="p-sm bg-background border border-outline-variant rounded-lg">
+<div class="flex justify-between items-start mb-xs">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="flex h-2 w-2 rounded-full bg-secondary status-pulse"></span>
+</div>
+<p class="font-label-md text-label-md text-primary">Payment Svc</p>
+<div class="mt-2 space-y-1">
+<p class="text-[10px] text-on-surface-variant flex justify-between">UPTIME <span>99.8%</span></p>
+<p class="text-[10px] text-on-surface-variant flex justify-between">BUILD <span>v1.9.0</span></p>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden mt-2">
+<div class="bg-secondary h-full w-[98%]"></div>
+</div>
+</div>
+</div>
+<!-- Service Card -->
+<div class="p-sm bg-background border border-outline-variant rounded-lg">
+<div class="flex justify-between items-start mb-xs">
+<span class="material-symbols-outlined text-primary">lunch_dining</span>
+<span class="flex h-2 w-2 rounded-full bg-secondary status-pulse"></span>
+</div>
+<p class="font-label-md text-label-md text-primary">Kitchen Svc</p>
+<div class="mt-2 space-y-1">
+<p class="text-[10px] text-on-surface-variant flex justify-between">UPTIME <span>100%</span></p>
+<p class="text-[10px] text-on-surface-variant flex justify-between">BUILD <span>v2.1.2</span></p>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden mt-2">
+<div class="bg-secondary h-full w-[100%]"></div>
+</div>
+</div>
+</div>
+<!-- Service Card -->
+<div class="p-sm bg-background border border-outline-variant rounded-lg">
+<div class="flex justify-between items-start mb-xs">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<span class="flex h-2 w-2 rounded-full bg-secondary status-pulse"></span>
+</div>
+<p class="font-label-md text-label-md text-primary">Delivery Svc</p>
+<div class="mt-2 space-y-1">
+<p class="text-[10px] text-on-surface-variant flex justify-between">UPTIME <span>99.2%</span></p>
+<p class="text-[10px] text-on-surface-variant flex justify-between">BUILD <span>v1.0.4</span></p>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden mt-2">
+<div class="bg-secondary h-full w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Database Layer -->
+<div class="col-span-12 lg:col-span-4 bg-primary-container text-white rounded-xl p-md">
+<div class="flex items-center gap-xs mb-md">
+<span class="material-symbols-outlined">database</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">MySQL Database Cluster</h3>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between items-center">
+<span class="text-xs text-on-primary-container">Primary Node</span>
+<span class="px-2 py-0.5 bg-secondary text-[10px] font-bold rounded">HEALTHY</span>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-on-primary-fixed-variant p-sm rounded border border-white/10">
+<p class="text-[10px] text-on-primary-container">Conn Pool</p>
+<p class="text-xl font-bold">142/200</p>
+</div>
+<div class="bg-on-primary-fixed-variant p-sm rounded border border-white/10">
+<p class="text-[10px] text-on-primary-container">IOPS</p>
+<p class="text-xl font-bold">4.2k</p>
+</div>
+</div>
+<div class="pt-sm">
+<div class="flex justify-between text-[10px] mb-xs">
+<span>Storage Usage</span>
+<span>78%</span>
+</div>
+<div class="h-1.5 w-full bg-white/10 rounded-full">
+<div class="h-full w-[78%] bg-tertiary-fixed-dim rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Queue Visualization -->
+<div class="col-span-12 lg:col-span-6 bg-white border border-outline-variant rounded-xl p-md">
+<div class="flex justify-between items-center mb-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">queue</span>
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider">ActiveMQ Queue Depth</h3>
+</div>
+<span class="text-xs text-on-surface-variant">Last 5 mins</span>
+</div>
+<div class="h-48 flex items-end gap-1 px-2">
+<!-- Placeholder Bar Chart -->
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[20%] rounded-t-sm" title="12 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[35%] rounded-t-sm" title="24 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[80%] rounded-t-sm" title="68 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[50%] rounded-t-sm" title="40 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[25%] rounded-t-sm" title="18 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[45%] rounded-t-sm" title="34 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[95%] rounded-t-sm" title="82 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[60%] rounded-t-sm" title="51 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[40%] rounded-t-sm" title="30 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[30%] rounded-t-sm" title="22 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[15%] rounded-t-sm" title="9 msgs"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary transition-colors h-[20%] rounded-t-sm" title="14 msgs"></div>
+</div>
+<div class="mt-md flex justify-around border-t border-outline-variant pt-sm">
+<div class="text-center">
+<p class="text-xs text-on-surface-variant uppercase">Current Depth</p>
+<p class="text-lg font-bold text-primary">1,204</p>
+</div>
+<div class="text-center">
+<p class="text-xs text-on-surface-variant uppercase">Throughput</p>
+<p class="text-lg font-bold text-primary">450 m/s</p>
+</div>
+</div>
+</div>
+<!-- Workflow Visualization -->
+<div class="col-span-12 lg:col-span-6 bg-white border border-outline-variant rounded-xl p-md">
+<div class="flex justify-between items-center mb-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider">Camunda Active Instances</h3>
+</div>
+<span class="px-2 py-0.5 bg-surface-container text-primary text-[10px] font-bold rounded">ENGINE RUNNING</span>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div>
+<p class="text-xs font-bold text-primary">OrderProcessing_v4</p>
+<p class="text-[10px] text-on-surface-variant">Production Workflow</p>
+</div>
+</div>
+<p class="text-sm font-mono text-primary">1,452 active</p>
+</div>
+<div class="flex items-center justify-between p-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div>
+<p class="text-xs font-bold text-primary">PaymentEscalation_v1</p>
+<p class="text-[10px] text-on-surface-variant">Retry logic engine</p>
+</div>
+</div>
+<p class="text-sm font-mono text-primary">89 active</p>
+</div>
+<div class="flex items-center justify-between p-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<div>
+<p class="text-xs font-bold text-primary">RefundApproval_v2</p>
+<p class="text-[10px] text-on-surface-variant">Manual Task Required</p>
+</div>
+</div>
+<p class="text-sm font-mono text-primary">12 active</p>
+</div>
+</div>
+<button class="w-full mt-md py-xs text-xs font-bold text-primary border border-outline-variant rounded hover:bg-surface-container transition-colors">
+                    OPEN WORKFLOW DESIGNER
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-4 bg-surface-container-lowest dark:bg-primary-container border-t border-outline-variant dark:border-outline mt-xl flat no shadows">
+<div class="flex justify-between items-center px-margin max-w-max-width mx-auto flex-wrap gap-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 OrderFlow Pro. All rights reserved.</p>
+<nav class="flex gap-md">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline transition-colors font-body-sm text-body-sm" href="#">System Status</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline transition-colors font-body-sm text-body-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline transition-colors font-body-sm text-body-sm" href="#">Privacy Policy</a>
+</nav>
+</div>
+</footer>
+<script>
+        // Simple interval to simulate real-time updates on the chart and statuses
+        setInterval(() => {
+            const bars = document.querySelectorAll('.h-48 .flex-1');
+            bars.forEach(bar => {
+                const randomHeight = Math.floor(Math.random() * 80) + 10;
+                bar.style.height = randomHeight + '%';
+            });
+        }, 3000);
+    </script>
+</body></html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<title>OrderFlow Pro | Active Delivery</title>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-primary-fixed-variant": "#3c475a",
+                      "tertiary-container": "#3c2300",
+                      "primary-fixed-dim": "#bcc7de",
+                      "inverse-surface": "#213145",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-container": "#00714d",
+                      "on-tertiary-container": "#c88000",
+                      "on-primary-container": "#8590a6",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-secondary-fixed": "#002113",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-fixed": "#111c2d",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "primary": "#091426",
+                      "surface-tint": "#545f73",
+                      "on-surface-variant": "#45474c",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#bcc7de",
+                      "secondary": "#006c49",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-tertiary": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "secondary-fixed-dim": "#4edea3",
+                      "primary-container": "#1e293b",
+                      "background": "#f8f9ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "surface-container": "#e5eeff",
+                      "primary-fixed": "#d8e3fb",
+                      "on-secondary-fixed-variant": "#005236",
+                      "outline-variant": "#c5c6cd",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#bcc7de",
+                      "secondary-container": "#6cf8bb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "md": "24px",
+                      "max-width": "1280px",
+                      "lg": "40px",
+                      "xl": "64px",
+                      "sm": "16px",
+                      "gutter": "24px",
+                      "margin": "32px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(0deg, rgba(248, 249, 255, 1) 0%, rgba(248, 249, 255, 0) 40%);
+        }
+        .route-dot::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 24px;
+            bottom: -8px;
+            width: 2px;
+            background: repeating-linear-gradient(to bottom, #c5c6cd 0, #c5c6cd 4px, transparent 4px, transparent 8px);
+            transform: translateX(-50%);
+        }
+        .route-dot-last::after { display: none; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Top Navigation Anchor (As per JSON) -->
+<header class="sticky top-0 w-full bg-surface-container-lowest flex justify-between items-center px-margin h-16 w-full z-50 border-b border-outline-variant">
+<div class="font-headline-md text-headline-md text-primary">OrderFlow Pro</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80" data-icon="help">help</span>
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-80" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User profile" data-alt="A professional close-up headshot of a logistics system operator wearing a clean, modern uniform. The person is friendly and focused, set against a blurred background of a high-tech control room with soft blue and white ambient lighting. The style is sharp, corporate, and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZJ6wdbQ3pKFoZ8KWkhA07kttT-yF4RZ-oU9aEc9JmpTEZmGQUh-HeTSJ8dZbnSY-6ZfYQgrVQTG9DN_FbcN1nUsBGU4pFhWF_j6eKqE7arnI90Gplo5612drgs7zdMHqY4xXXlbocETDgytdcBKw-1tDW3oRDNRhoPh2TUt29jYQVumL8k1j4qK5OKwUTztdLn_2DX80FArq85dC1JLiso_uaI81eS75BOkvZu8-ZnR25avbOoxBeew7GJ-Fd6oncqW7XQTemaWM"/>
+</div>
+</div>
+</header>
+<main class="pb-32 min-h-screen">
+<!-- Interactive Map Section (Bento Style Layout) -->
+<div class="relative h-[353px] w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A highly detailed 3D digital map visualization of a modern city at dusk. The streets are illuminated with glowing neon blue and white lines representing delivery traffic flow. The aesthetic is clean and professional, using a cool-toned color palette of slate, deep navy, and highlights of emerald green to indicate active routes." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARJyKSQe4VOCajymAM6VDk8hRrg17b4DgwJS6TvXcqwlxxO0ILQdr1pIDHCUUNgRzhtxZX9Daelq0hyqcGqDLImwq2O9PeTLj6gwS-GzKvO0yKOup7FRVqmxe3JDWgtNFEPCshuBB9Fur-SSC44GIK1ZWVs8wt1QR7_5pSo6-4BmHbIFm0k3HefWKP-mWnaraXR3adRbdbdfS-1t2A78x-jSR-nXquCN1NS4sjRxiQNJDjvZxtWr6sAshcXv0pMzcssCYaoeADL7s"/>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- Floating Delivery Info Badge -->
+<div class="absolute top-4 left-4 right-4 flex justify-between items-start pointer-events-none">
+<div class="bg-primary text-white px-4 py-2 rounded-xl flex items-center gap-2 pointer-events-auto shadow-lg">
+<span class="material-symbols-outlined text-[18px]" data-icon="moped">moped</span>
+<span class="font-label-md text-label-md">On Route: #ORD-7742</span>
+</div>
+<div class="glass-panel p-2 rounded-xl pointer-events-auto border border-outline-variant shadow-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="my_location" data-weight="fill" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</div>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="px-margin -mt-12 relative z-10 space-y-6">
+<!-- Delivery Destination Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-primary">Current Delivery</h2>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">URGENT</span>
+</div>
+<!-- Customer Info -->
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="Customer Avatar" data-alt="A portrait of a satisfied customer, a middle-aged man with a warm smile, wearing business casual attire. The background is a bright, modern apartment interior with natural daylight pouring in. The image style is clean, corporate, and minimalist, emphasizing reliability and professional service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnksbMsV7ibHP_Jz04T8kCFclD13dEN1YDPQSJxwYAM_Zsf2mVl9HZemKiBV9tazHU26ohM6OZCAinbFlVn1uqoffCvkql3lEIPjiZQZpfh_r_7lPQodfYDMxZmDGdEknFEC7CtklAnkoLGqJMcea0ehZLEB2mfMsywyiNYeY5wcCB0h5GYnbxADCWQY-51gX0wfbVDUlm9NCVGavEB66kt6QCXBup8DUIpoH1xjcts5DhxIVNh_2WZVwhFcnvPD3MPjJ8F-sw-ZY"/>
+</div>
+<div>
+<div class="font-headline-md text-primary">Marcus Thorne</div>
+<div class="font-body-sm text-on-surface-variant">5.0 ★ Highly Rated Receiver</div>
+</div>
+<button class="ml-auto w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary active:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+</div>
+<!-- Route Details -->
+<div class="space-y-6">
+<!-- Step 1 -->
+<div class="flex gap-4 relative">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center relative z-10 route-dot">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</div>
+</div>
+<div class="pt-1">
+<div class="font-label-md text-label-md text-on-surface-variant">PICKUP COMPLETED</div>
+<div class="font-body-md text-on-surface">Artisan Bakery, 104 Main St.</div>
+</div>
+</div>
+<!-- Step 2 (Active) -->
+<div class="flex gap-4 relative">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-white flex items-center justify-center relative z-10 route-dot">
+<div class="w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+</div>
+</div>
+<div class="pt-1">
+<div class="font-label-md text-label-md text-primary">ESTIMATED ARRIVAL (2 MINS)</div>
+<div class="font-body-md text-on-surface">The Grand Plaza, Suite 402, Mission Bay</div>
+<div class="mt-2 font-body-sm text-on-surface-variant italic">"Gate code is 4421#"</div>
+</div>
+</div>
+<!-- Step 3 (Pending) -->
+<div class="flex gap-4 relative opacity-50">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant bg-white flex items-center justify-center relative z-10 route-dot-last">
+<span class="material-symbols-outlined text-outline" data-icon="flag">flag</span>
+</div>
+</div>
+<div class="pt-1">
+<div class="font-label-md text-label-md text-on-surface-variant">FINAL DESTINATION</div>
+<div class="font-body-md text-on-surface">Verification Scan Required</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Order Items Preview -->
+<section class="bg-surface-container-low rounded-xl p-sm border border-outline-variant">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Order Contents</span>
+<span class="font-label-md text-label-md text-primary">3 Items Total</span>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+<div class="flex-shrink-0 w-48 bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="package_2">package_2</span>
+<div class="truncate">
+<div class="font-label-md text-label-md truncate">Deluxe Pastry Box</div>
+<div class="font-body-sm text-on-surface-variant">x1 Unit</div>
+</div>
+</div>
+<div class="flex-shrink-0 w-48 bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="local_cafe">local_cafe</span>
+<div class="truncate">
+<div class="font-label-md text-label-md truncate">Cold Brew Coffee</div>
+<div class="font-body-sm text-on-surface-variant">x2 Units</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Fixed Action Bottom Bar -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-surface-container-lowest border-t border-outline-variant z-50 flex flex-col gap-3">
+<button class="w-full bg-primary text-white h-14 rounded-xl flex items-center justify-center gap-3 font-headline-md active:scale-[0.98] transition-transform shadow-xl" id="delivered-btn">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+            Mark as Delivered
+        </button>
+<div class="flex items-center justify-around py-2">
+<div class="flex flex-col items-center gap-1 text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Status</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary cursor-pointer">
+<span class="material-symbols-outlined" data-icon="moped" data-weight="fill" style="font-variation-settings: 'FILL' 1;">moped</span>
+<span class="font-label-sm text-label-sm font-bold">Delivery</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined" data-icon="monitor_heart">monitor_heart</span>
+<span class="font-label-sm text-label-sm">Health</span>
+</div>
+</div>
+</div>
+<!-- Success Modal (Hidden) -->
+<div class="fixed inset-0 bg-primary/20 backdrop-blur-md z-[60] flex items-center justify-center p-margin hidden" id="success-modal">
+<div class="bg-white rounded-2xl p-xl w-full max-w-sm text-center shadow-2xl border border-outline-variant">
+<div class="w-20 h-20 bg-secondary-container rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-secondary text-[40px] animate-bounce" data-icon="celebration">celebration</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-2">Delivery Success!</h3>
+<p class="font-body-md text-on-surface-variant mb-8">Verification scan successful. Your metrics have been updated.</p>
+<button class="w-full bg-primary text-white h-12 rounded-lg font-label-md" onclick="closeModal()">Return to Dashboard</button>
+</div>
+</div>
+<script>
+        const deliveredBtn = document.getElementById('delivered-btn');
+        const successModal = document.getElementById('success-modal');
+
+        deliveredBtn.addEventListener('click', () => {
+            // Micro-interaction
+            deliveredBtn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Processing...
+            `;
+            
+            setTimeout(() => {
+                successModal.classList.remove('hidden');
+            }, 1500);
+        });
+
+        function closeModal() {
+            successModal.classList.add('hidden');
+            deliveredBtn.innerHTML = `
+                <span class="material-symbols-outlined">check_circle</span>
+                Mark as Delivered
+            `;
+        }
+    </script>
+</body></html>

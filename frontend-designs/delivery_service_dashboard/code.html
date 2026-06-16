@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrderFlow Pro | Delivery Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        /* Custom scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "tertiary-container": "#3c2300",
+                        "primary-fixed-dim": "#bcc7de",
+                        "inverse-surface": "#213145",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-container": "#00714d",
+                        "on-tertiary-container": "#c88000",
+                        "on-primary-container": "#8590a6",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-secondary-fixed": "#002113",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed": "#111c2d",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "primary": "#091426",
+                        "surface-tint": "#545f73",
+                        "on-surface-variant": "#45474c",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "secondary": "#006c49",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "secondary-fixed-dim": "#4edea3",
+                        "primary-container": "#1e293b",
+                        "background": "#f8f9ff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed": "#d8e3fb",
+                        "on-secondary-fixed-variant": "#005236",
+                        "outline-variant": "#c5c6cd",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "secondary-container": "#6cf8bb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "md": "24px",
+                        "max-width": "1280px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "margin": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest sticky top-0 w-full border-b border-outline-variant z-50 flex justify-between items-center px-margin h-16">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-headline-md text-primary font-bold">OrderFlow Pro</span>
+<div class="hidden md:flex gap-6 h-16">
+<a class="flex items-center text-on-surface-variant font-label-md hover:bg-surface-container-low px-4 transition-colors" href="#">Dashboard</a>
+<a class="flex items-center text-on-surface-variant font-label-md hover:bg-surface-container-low px-4 transition-colors" href="#">Orders</a>
+<a class="flex items-center text-primary font-bold border-b-2 border-primary px-4" href="#">Delivery</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search orders..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-colors">help</button>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-colors">settings</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkTsU5fN03Xt1WaFks0JRBqgEeUDthrb9WArV9_n33fJGiISPVb37tK6B_1iyAXpBOpNAlVFQZ1l5OrpF1YESMytUr2tGZdMdOLSB9WVZp8iHNBdm7SG2BprHN7UoPypzOyBkCphEAPukigh0McxpPVmIVoAo3ahY6ok35DUBiTOTcujvRDXR7nz36hEchGWcOlyBx_Yl25ZoizE9XqN26LZl54ivDiMqjEK2VDGGiLaszSOG7mvMSvRj5nkgRob0giFQV_Nks4XE"/>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-surface-container-low border-r border-outline-variant flex flex-col pt-8 pb-4 px-4 hidden lg:flex">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined fill-icon">terminal</span>
+</div>
+<div>
+<p class="font-label-md text-primary">System Operator</p>
+<p class="text-xs text-on-surface-variant">Admin Terminal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-md">Kitchen</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary font-bold bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined fill-icon">moped</span>
+<span class="font-label-md">Delivery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span class="font-label-md">Monitoring</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md">Notifications</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-primary-container rounded-xl text-white">
+<p class="text-xs font-semibold mb-1 opacity-80 uppercase tracking-wider">System Load</p>
+<div class="flex justify-between items-end mb-2">
+<span class="text-lg font-bold">Optimal</span>
+<span class="text-xs">84% Cap.</span>
+</div>
+<div class="w-full bg-white/20 h-1 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed h-full w-[84%]"></div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-6 lg:p-8 max-w-max-width mx-auto w-full">
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg text-primary">Delivery Management</h1>
+<p class="text-body-sm text-on-surface-variant">Real-time tracking and logistics coordination for today's shifts.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline-variant bg-white text-primary rounded-lg font-label-md flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filter Views
+                    </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg font-label-md flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New Dispatch
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Active Deliveries Map View -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-xl overflow-hidden flex flex-col h-[500px]">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary fill-icon">map</span>
+<h2 class="font-headline-md text-primary">Live Tracking</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-label-md text-on-surface-variant">Active Drivers (12)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-xs font-label-md text-on-surface-variant">Delayed (2)</span>
+</div>
+</div>
+</div>
+<div class="flex-1 relative bg-surface-container-low overflow-hidden group">
+<!-- Simulated Map with WebGL feel -->
+<div class="absolute inset-0 grayscale opacity-40 mix-blend-multiply pointer-events-none" data-location="Chicago" style="">
+<img class="w-full h-full object-cover" data-alt="A highly detailed overhead satellite view of a modern urban street map with clean, minimalist vector lines. The palette consists of soft grays and muted blues, maintaining a professional corporate dashboard aesthetic. Small glowing pin indicators in primary navy and emerald green represent active delivery locations and driver positions. The overall mood is technological, precise, and high-stakes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJPfd0dqWMFGJDte9EDjnpMt4r4e3u4TbB0tvLcjIP4xxqLzOi9C5SEjlWCoBKNi4DCcHw31QjnigO2RxW1_eAcK0Dginxkpqrhod-hoz4-dbJvCn0LRA4UQ2JJZW6fjMJl5qVjCRQ07vir_L3lZZUhJu7fCy-zNB7SyWXOjWp0tlhykU1XflsXU-v9k1AjysCZ42_1rcJfH8U96vQdYfhbQ82wgedObnkFtUSctdg1g6GNcmI83iiWYXbsZ_lelr3SDoIBZsv7Lw"/>
+</div>
+<!-- UI Overlays for Map -->
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md p-3 rounded-lg border border-outline-variant shadow-lg z-10 flex flex-col gap-2">
+<div class="flex items-center gap-3 p-2 bg-surface-container rounded-lg border border-primary/10">
+<span class="material-symbols-outlined text-primary">navigation</span>
+<div>
+<p class="text-[10px] font-bold uppercase text-on-surface-variant">Current Route</p>
+<p class="text-xs font-bold">ORD-28492 → 4th St</p>
+</div>
+</div>
+</div>
+<!-- Driver Markers (Simulated) -->
+<div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 cursor-pointer group/marker">
+<div class="relative">
+<div class="absolute -top-12 -left-1/2 bg-primary text-white text-[10px] py-1 px-2 rounded whitespace-nowrap opacity-0 group-hover/marker:opacity-100 transition-opacity">Driver: Marco A. (ETA 4m)</div>
+<div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+<span class="material-symbols-outlined text-sm">moped</span>
+</div>
+<div class="absolute inset-0 bg-primary/30 animate-ping rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 flex flex-col gap-2">
+<button class="w-10 h-10 bg-white border border-outline-variant rounded-lg flex items-center justify-center text-primary shadow-sm hover:bg-surface-container-low">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 bg-white border border-outline-variant rounded-lg flex items-center justify-center text-primary shadow-sm hover:bg-surface-container-low">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Ready for Pickup List -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-white border border-outline-variant rounded-xl flex flex-col flex-1 max-h-[500px]">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center">
+<h2 class="font-headline-md text-primary">Queue</h2>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full">8 Ready</span>
+</div>
+<div class="overflow-y-auto flex-1">
+<!-- Order Item -->
+<div class="p-4 border-b border-outline-variant hover:bg-surface-container-lowest transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-label-md text-primary">#ORD-9921</h3>
+<p class="text-xs text-on-surface-variant">2 Items • $42.50</p>
+</div>
+<span class="bg-secondary-container/30 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full">READY</span>
+</div>
+<div class="flex items-center gap-2 mb-3 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>2.4 km away</span>
+</div>
+<button class="w-full py-2 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                                    Assign Driver
+                                </button>
+</div>
+<!-- Order Item -->
+<div class="p-4 border-b border-outline-variant hover:bg-surface-container-lowest transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-label-md text-primary">#ORD-9925</h3>
+<p class="text-xs text-on-surface-variant">5 Items • $128.00</p>
+</div>
+<span class="bg-secondary-container/30 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full">READY</span>
+</div>
+<div class="flex items-center gap-2 mb-3 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>0.8 km away</span>
+</div>
+<button class="w-full py-2 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                                    Assign Driver
+                                </button>
+</div>
+<!-- Order Item -->
+<div class="p-4 hover:bg-surface-container-lowest transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-label-md text-primary">#ORD-9930</h3>
+<p class="text-xs text-on-surface-variant">1 Item • $15.20</p>
+</div>
+<span class="bg-secondary-container/30 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full">READY</span>
+</div>
+<div class="flex items-center gap-2 mb-3 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>5.1 km away</span>
+</div>
+<button class="w-full py-2 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                                    Assign Driver
+                                </button>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low text-center">
+<button class="text-xs font-bold text-primary underline">View All Queue</button>
+</div>
+</div>
+</div>
+<!-- Active Deliveries Stats & Focus Card -->
+<div class="col-span-12 bg-white border border-outline-variant rounded-xl p-6">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="flex-1">
+<h2 class="font-headline-md text-primary mb-4">Active Deliveries Focus</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary">timer</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">Avg. ETA</span>
+</div>
+<p class="text-2xl font-bold text-primary">22 mins</p>
+<p class="text-xs text-secondary font-medium">↓ 4m from last hour</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">In Transit</span>
+</div>
+<p class="text-2xl font-bold text-primary">14 Orders</p>
+<p class="text-xs text-on-surface-variant font-medium">92% On-time</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-error">warning</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">Critical</span>
+</div>
+<p class="text-2xl font-bold text-primary">2 Orders</p>
+<p class="text-xs text-error font-medium">Action required</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">Today</span>
+</div>
+<p class="text-2xl font-bold text-primary">142</p>
+<p class="text-xs text-on-surface-variant font-medium">Deliveries completed</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Delivery List -->
+<div class="col-span-12 bg-white border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-4 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h2 class="font-headline-md text-primary">Detailed Activity</h2>
+<div class="flex gap-2">
+<span class="p-1 px-3 bg-surface-container text-on-surface-variant text-xs font-bold rounded-lg cursor-pointer">Active</span>
+<span class="p-1 px-3 text-on-surface-variant text-xs font-bold rounded-lg cursor-pointer hover:bg-surface-container-low">History</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 text-on-surface-variant font-label-md text-sm border-b border-outline-variant">
+<th class="p-4 font-semibold">Order ID</th>
+<th class="p-4 font-semibold">Delivery Partner</th>
+<th class="p-4 font-semibold">Destination</th>
+<th class="p-4 font-semibold">Status</th>
+<th class="p-4 font-semibold">ETA</th>
+<th class="p-4 font-semibold">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm">
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-bold text-primary">#ORD-9842</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<img alt="Partner" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx1YrAXWutsnhz2-g9GZNDhAF-OeJfjoobA3o9QtEfQ8LoBwRp02zCqWG2ZX-yupBXimA9BWzq8_aDZRaBEhXcizfIW3e0_aUXtLBozR5h7w_sFZu0jaemR2yUZuMn3qG60j51iJSSQLSTTG460vZRMEPswxE884Lm0_lHM1hHF198HFwDii1GpvWHLnEGFogo8v4z-aQSL3O-lSH5t5pshd-ujctYL8NJvmg8nqzV7UuGuzJOhv5IoZWa_3njhl9xZmTUPyb1tYQ"/>
+<span class="font-medium">Marco Rossi</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">124 Michigan Ave, Suite 4B</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface-container-highest text-primary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                            IN TRANSIT
+                                        </span>
+</td>
+<td class="p-4 font-bold text-primary">12:14 PM</td>
+<td class="p-4">
+<button class="px-3 py-1 bg-primary text-white rounded-lg text-xs font-bold hover:opacity-90 transition-opacity" onclick="this.textContent='Processing...'; setTimeout(() =&gt; this.closest('tr').remove(), 1000)">
+                                            Mark Delivered
+                                        </button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-bold text-primary">#ORD-9845</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<img alt="Partner" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFtpOkaSdI6JcY_avV26fWLydFKuhU2zs0JU-oztg8aHmcUf0cI0_PG3Vlbj52kok2LTdHJrSqfosP93LORzV688Fr9ObkmAFp6p0xpyl1Hi_2kZvfDQUoxcA-wYpr9AJNFwOWIxYquvBJY9C8IRrg54JpE1lze7XEzrs7iihCZFxnyiobeSoF7D9GkIdzoUk_UGgG-fsQ_2rPksRfTiEZhLbieurPQHRlNXjUFCuQyUN1ad9G-B58OZxfZyWoXeCaS5uR4grSdCI"/>
+<span class="font-medium">Sarah Jenkins</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">880 N Lake Shore Dr</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface-container-highest text-primary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                            IN TRANSIT
+                                        </span>
+</td>
+<td class="p-4 font-bold text-primary">12:18 PM</td>
+<td class="p-4">
+<button class="px-3 py-1 bg-primary text-white rounded-lg text-xs font-bold hover:opacity-90 transition-opacity" onclick="this.textContent='Processing...'; setTimeout(() =&gt; this.closest('tr').remove(), 1000)">
+                                            Mark Delivered
+                                        </button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-bold text-primary">#ORD-9850</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<img alt="Partner" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgd1x6ToWkJ5I7yjupRRUfqZmZYnHndXEVAF2Qn7GklmnNRcKsqf9bGK3KTwV6YN5ZQaF_E6lWSNJoFlFWH6Bj9y6YYSJyCkl8N4k5uiGO0zk8EF3s8VFBLcOxCYEi13fS7iG_sKG24H7scXxCWtF2IpCuHLRCc8wGT16NG_K_C1T_bhPp0LukAdI4Wurvd0vlPMJek1zX15SbCGXwhOvs_irTCAykycEmQz7sP7CDzpFhYM7wnjLWM-5JA4UKOQxGAnZIVDqAaME"/>
+<span class="font-medium">James Chen</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">420 E Waterside Dr</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-error-container text-error text-[10px] font-bold border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                            DELAYED
+                                        </span>
+</td>
+<td class="p-4 font-bold text-error">12:28 PM</td>
+<td class="p-4">
+<button class="px-3 py-1 bg-primary text-white rounded-lg text-xs font-bold hover:opacity-90 transition-opacity">
+                                            Mark Delivered
+                                        </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant py-4 w-full">
+<div class="flex justify-between items-center px-margin max-w-max-width mx-auto">
+<span class="font-label-md text-on-surface-variant text-xs">© 2024 OrderFlow Pro. All rights reserved.</span>
+<div class="flex gap-6">
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">System Status</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">Terms of Service</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+<!-- FAB (Mobile Only) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center z-50 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+<script>
+        // Simple Interaction logic for simulated "Mark as Delivered"
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (btn.innerText.includes('Mark Delivered')) {
+                    // This is handled inline in the HTML for brevity, but could be expanded here.
+                }
+            });
+        });
+
+        // Simulating some movement on the map tracking
+        const marker = document.querySelector('.group\\/marker');
+        if (marker) {
+            let pos = 33;
+            setInterval(() => {
+                pos += (Math.random() - 0.5) * 0.5;
+                marker.style.top = `${pos}%`;
+                marker.style.left = `${50 + (Math.random() - 0.5) * 2}%`;
+            }, 3000);
+        }
+    </script>
+</body></html>

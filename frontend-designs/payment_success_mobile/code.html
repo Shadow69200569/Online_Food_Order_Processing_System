@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Confirmed | OrderFlow Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "tertiary-container": "#3c2300",
+                    "primary-fixed-dim": "#bcc7de",
+                    "inverse-surface": "#213145",
+                    "on-surface": "#0b1c30",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#c88000",
+                    "on-primary-container": "#8590a6",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-secondary-fixed": "#002113",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-fixed": "#111c2d",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-bright": "#f8f9ff",
+                    "surface": "#f8f9ff",
+                    "primary": "#091426",
+                    "surface-tint": "#545f73",
+                    "on-surface-variant": "#45474c",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bcc7de",
+                    "secondary": "#006c49",
+                    "background": "#f8f9ff",
+                    "outline-variant": "#c5c6cd",
+                    "outline": "#75777d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "md": "24px",
+                    "max-width": "1280px",
+                    "lg": "40px",
+                    "xl": "64px",
+                    "sm": "16px",
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f8f9ff; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .success-checkmark-draw {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: draw 0.6s ease-out forwards 0.2s;
+        }
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+        .confetti-canvas {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface min-h-screen flex flex-col items-center">
+<!-- Top Navigation Anchor -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-primary-container border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin h-16 z-50">
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">OrderFlow Pro</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low transition-colors p-2 rounded-full cursor-pointer active:opacity-80">help</button>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low transition-colors p-2 rounded-full cursor-pointer active:opacity-80">settings</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-md px-margin flex flex-col items-center justify-center py-lg relative overflow-hidden">
+<!-- Background Atmospheric Element -->
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-secondary/5 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+<!-- Success Animation Container -->
+<div class="relative mb-lg z-20">
+<div class="w-24 h-24 rounded-full bg-secondary/10 flex items-center justify-center">
+<svg class="w-16 h-16 text-secondary" viewbox="0 0 52 52">
+<circle class="stroke-current fill-none" cx="26" cy="26" r="25" stroke-width="2"></circle>
+<path class="success-checkmark-draw stroke-current fill-none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+</svg>
+</div>
+</div>
+<!-- Confirmation Content -->
+<section class="text-center space-y-sm z-20">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Payment Successful</h1>
+<p class="font-body-md text-on-surface-variant max-w-[280px] mx-auto">
+                Your order <span class="font-bold text-on-surface">#ORD-992841</span> has been placed successfully and is being processed.
+            </p>
+</section>
+<!-- Details Card -->
+<article class="w-full mt-lg bg-surface-container-lowest border border-outline-variant p-sm space-y-md rounded-xl">
+<div class="flex justify-between items-center border-b border-outline-variant pb-sm">
+<span class="font-label-sm text-on-surface-variant">Estimated Delivery</span>
+<span class="font-label-md text-primary">Today, 2:45 PM</span>
+</div>
+<div class="space-y-xs">
+<p class="font-label-sm text-on-surface-variant">Shipping To</p>
+<div class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-primary text-sm mt-1">location_on</span>
+<address class="not-italic font-body-sm text-on-surface">
+                        4517 Washington Ave. <br/>
+                        Manchester, Kentucky 39495
+                    </address>
+</div>
+</div>
+<!-- Mini Map Placeholder / Visual Confirmation -->
+<div class="w-full h-24 bg-surface-container rounded overflow-hidden relative border border-outline-variant">
+<img alt="Map location" class="w-full h-full object-cover grayscale opacity-60" data-alt="A clean and minimalist digital map interface showing a simplified city grid in shades of soft blue and slate grey. The map features a single, prominent circular marker in deep navy blue, representing a destination. The lighting is even and flat, evoking a professional dashboard aesthetic. Subtle grid lines and elegant topography details enhance the sense of technical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6y4r8U1uxZqvb3kHLV1yDpw8EIiacy3f7NU-7z8A59C1JhhbMqaSg6L1qEvpLk-TGB5WpQDXAO3229p95c4DUhM3NSfGx983lC4YEZr2vjkxR5dNQJA_AekAAN6h0jW7t31j6QgU3qfbCdXqQR2VhGwy_UzapaxVkpRsf-RJzADC5gpcQAsa7-XBvcXFLzx3l4PhCn4j_FWBYRT7LXg-0bvim6AudMuQTS0E8YVFjQZEW7tfSAfDzZirZ0hbyo5wC4ATye5OEVJw"/>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+<span class="bg-primary text-white p-1 rounded-full border-2 border-white material-symbols-outlined scale-75">moped</span>
+</div>
+</div>
+</article>
+<!-- CTA Actions -->
+<footer class="w-full mt-xl space-y-sm z-20">
+<button class="w-full h-12 bg-primary text-white font-label-md rounded-xl flex items-center justify-center gap-xs hover:bg-on-primary-fixed-variant transition-all active:scale-[0.98]">
+                Track Order
+                <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</button>
+<button class="w-full h-12 bg-white border border-outline-variant text-primary font-label-md rounded-xl flex items-center justify-center hover:bg-surface-container-low transition-all active:scale-[0.98]">
+                Return to Home
+            </button>
+</footer>
+<!-- Micro-interaction: Confetti Canvas -->
+<canvas class="confetti-canvas" id="confetti"></canvas>
+</main>
+<!-- Footer Script for Atmosphere -->
+<script>
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = -10;
+                this.size = Math.random() * 6 + 2;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.color = ['#006c49', '#091426', '#d3e4fe', '#ffddb8'][Math.floor(Math.random() * 4)];
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (particles.length < 50 && Math.random() < 0.1) {
+                particles.push(new Particle());
+            }
+            particles = particles.filter(p => p.y < canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        // Start animation after a brief delay
+        setTimeout(animate, 500);
+        // Stop adding new particles after 3 seconds
+        setTimeout(() => {
+            const originalAnimate = animate;
+            animate = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles = particles.filter(p => p.y < canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                if(particles.length > 0) requestAnimationFrame(animate);
+            };
+        }, 3500);
+    </script>
+<!-- Standard Footer Anchor -->
+<footer class="w-full py-4 border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin max-w-max-width mx-auto gap-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 OrderFlow Pro. All rights reserved.</span>
+<div class="flex gap-sm">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-colors" href="#">System Status</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

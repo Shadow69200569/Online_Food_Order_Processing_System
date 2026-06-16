@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Order</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#6cf8bb",
+                        "on-surface-variant": "#45474c",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary": "#201100",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-primary-container": "#8590a6",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#c88000",
+                        "tertiary-container": "#3c2300",
+                        "surface-tint": "#545f73",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed": "#002113",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "inverse-primary": "#bcc7de",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#1e293b",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006c49",
+                        "primary": "#091426",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary-fixed": "#6ffbbe",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed": "#111c2d",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "outline": "#75777d",
+                        "primary-fixed": "#d8e3fb",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffddb8",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-secondary-container": "#00714d",
+                        "outline-variant": "#c5c6cd",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-dim": "#cbdbf5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "margin": "32px",
+                        "base": "4px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "xs": "8px",
+                        "gutter": "24px",
+                        "xl": "64px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined[data-weight="fill"] { font-variation-settings: 'FILL' 1; }
+        .toast-enter { animation: slideIn 0.3s ease-out forwards; }
+        @keyframes slideIn { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- Side Navigation Shell -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 w-64 bg-surface dark:bg-primary border-r border-outline-variant dark:border-outline py-md px-sm z-40">
+<div class="mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-primary" data-icon="deployed_code" data-weight="fill">deployed_code</span>
+                OrderFlow
+            </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Enterprise SaaS</p>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg mb-8 flex items-center justify-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+            New Order
+        </button>
+<ul class="flex-1 space-y-2">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-lowest dark:hover:bg-surface-container-high transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md border-r-2 border-primary dark:border-secondary-fixed text-primary dark:text-secondary-fixed bg-surface-container-low dark:bg-primary-container font-bold transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+                    Orders
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-lowest dark:hover:bg-surface-container-high transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_tree">account_tree</span>
+                    Workflow Tracking
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-lowest dark:hover:bg-surface-container-high transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+                    Analytics
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-lowest dark:hover:bg-surface-container-high transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+                    Reports
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-lowest dark:hover:bg-surface-container-high transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="mt-auto border-t border-outline-variant pt-4 space-y-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="support_agent">support_agent</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="w-full h-16 bg-surface-container-lowest dark:bg-primary border-b border-outline-variant dark:border-outline flex justify-between items-center px-sm sticky top-0 z-50">
+<div class="flex items-center gap-4 md:hidden">
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary">OrderFlow Pro</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-md ml-8 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 font-body-sm text-body-sm text-on-surface focus:ring-2 focus:ring-primary outline-none placeholder:text-on-surface-variant transition-shadow" placeholder="Search orders..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center ml-2 border border-outline-variant overflow-hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a young man with short dark hair, wearing a dark blue button-down shirt. The lighting is studio quality, creating a clean, modern look suitable for a corporate SaaS dashboard profile picture. The background is a plain, light grey wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD3BFbewwMa-wW9uc7l3b4eJe3FipoextTSNFTal2vXGgaVFyFwanYlgCSxYQCJm1cFCzaGelKwce_NA_Ai0FikRM04QbyBcrdBAFeDngCGqRghWq6w_jfs5B-xu4KqAY4CXgl-68PxNgzt8lIsqCZkYFCZdH_CkAu37Uweem6X-HO1scbzIHqcb2HPMN5zQf7Tsf_kY8V3YxeuOc1SxiLIAFTulqZKz5KjpE3r90WEfdYNZMOKPY8BCFL4XYd77pR2Y7kJMBYZtw"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-md lg:p-lg flex-1 overflow-y-auto">
+<div class="max-w-[1280px] mx-auto">
+<div class="mb-8">
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Create New Order</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Enter customer details and select items to process a new transaction.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Form Section -->
+<div class="lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+<form class="space-y-6">
+<!-- Customer Info -->
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 border-b border-surface-container-highest pb-2">Customer Details</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1" for="customerName">Customer Name</label>
+<input class="h-10 px-3 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="customerName" placeholder="Jane Doe" type="text"/>
+</div>
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1" for="deliveryAddress">Delivery Address</label>
+<input class="h-10 px-3 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="deliveryAddress" placeholder="123 Main St, Apt 4B" type="text"/>
+</div>
+</div>
+</div>
+<!-- Order Items -->
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 border-b border-surface-container-highest pb-2">Order Items</h3>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+<div class="md:col-span-6 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1" for="foodItem">Food Item</label>
+<select class="h-10 px-3 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all appearance-none bg-white" id="foodItem">
+<option disabled="" selected="" value="">Select an item...</option>
+<option value="burger">Artisan Wagyu Burger</option>
+<option value="salad">Quinoa Power Bowl</option>
+<option value="pizza">Truffle Mushroom Pizza</option>
+<option value="sushi">Spicy Tuna Roll (8pcs)</option>
+</select>
+</div>
+<div class="md:col-span-3 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1" for="quantity">Quantity</label>
+<input class="h-10 px-3 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="quantity" min="1" type="number" value="1"/>
+</div>
+<div class="md:col-span-3 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1" for="amount">Unit Price ($)</label>
+<input class="h-10 px-3 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface bg-surface-container-low focus:outline-none" id="amount" readonly="" type="text" value="24.50"/>
+</div>
+</div>
+<div class="mt-4 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1" for="instructions">Special Instructions</label>
+<textarea class="p-3 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none" id="instructions" placeholder="e.g., No onions, extra sauce on the side..." rows="3"></textarea>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-6 border-t border-surface-container-highest flex justify-end gap-4">
+<button class="px-6 py-2 rounded-lg font-label-md text-label-md text-primary bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors" type="button">
+                                        Reset
+                                    </button>
+<button class="px-6 py-2 rounded-lg font-label-md text-label-md text-on-primary bg-primary hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm flex items-center gap-2" id="placeOrderBtn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                                        Place Order
+                                    </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Side Panel -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Order Summary Card -->
+<div class="bg-primary text-on-primary rounded-xl p-md shadow-sm relative overflow-hidden">
+<!-- Abstract background pattern -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 20px 20px;"></div>
+<h3 class="font-headline-md text-headline-md mb-6 relative z-10">Order Summary</h3>
+<div class="space-y-3 relative z-10 font-body-sm text-body-sm text-inverse-primary">
+<div class="flex justify-between">
+<span>Subtotal</span>
+<span class="text-on-primary">$24.50</span>
+</div>
+<div class="flex justify-between">
+<span>Tax (8%)</span>
+<span class="text-on-primary">$1.96</span>
+</div>
+<div class="flex justify-between">
+<span>Delivery Fee</span>
+<span class="text-on-primary">$4.99</span>
+</div>
+<div class="h-px bg-primary-fixed-dim/30 my-3"></div>
+<div class="flex justify-between font-headline-md text-headline-md text-on-primary">
+<span>Total</span>
+<span>$31.45</span>
+</div>
+</div>
+</div>
+<!-- Popular Items Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="local_fire_department" data-weight="fill">local_fire_department</span>
+                                Popular Items
+                            </h3>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group border border-transparent hover:border-outline-variant">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden">
+<img alt="Burger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A close-up, high-quality photograph of a gourmet wagyu beef burger. It features a shiny brioche bun, melted cheddar cheese, fresh green lettuce, and a thick, juicy patty. The lighting is bright and warm, highlighting the textures of the food against a clean, blurred light background suitable for a modern SaaS interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe_hqgdwfO1aHNM3aKrMZIYyRZivLA3-SHmEFBsBGVJ1lZ55ibT8Lx2o_CZQnXgfrU7w0urdQHxvj5EkGw-3SXkC5klorhjeS-VFRc3Q-PrjUYQec4AQoD4NDpkFTHCx188UbO_Oe7QAMawwqLS0PcUuayhmKZOr6xRoyebc0KncpnYZrsHHnL7gjFqv8cX3fE5vD21ptRqMgZI6oBrEnYMqm1T-wnj52phra1wOgYaAey4ToVXrWbjMdDeemRbyhTiVBPxGm0yqc"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Artisan Wagyu Burger</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">$24.50</p>
+</div>
+<button class="text-primary opacity-0 group-hover:opacity-100 transition-opacity p-1">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group border border-transparent hover:border-outline-variant">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden">
+<img alt="Salad" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A vibrant, overhead shot of a healthy quinoa power bowl in a pristine white ceramic dish. The bowl contains perfectly arranged sections of bright green avocado, roasted orange sweet potatoes, dark leafy greens, and fluffy quinoa. The aesthetic is clean, bright, and modern, fitting a professional food ordering system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsXlQV9peDCjux-wk3acLVjfvi5FNyZUaOeZBuVv9ppFdpS0snUwB-fy6iBI3JCN56ZyW1FhDqpEU4H-Vgcs6lc60NiF2Uk1ywupkFcYNV4g6kjds9DUwV9Y9iGP8qHtQg07ohvkAKkRaAneZTwmg0GippKNFUs7qRF4DtQi7aYc-B5Z9GWe8IPQu0s_isTJLXW82l3tFT_hjYm9FjCxsouc0lXMqCVDZ8IGjiKhMq0xe0O9DiFbNV5kXBOza5qcJIn9xNJD19SYw"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Quinoa Power Bowl</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">$18.00</p>
+</div>
+<button class="text-primary opacity-0 group-hover:opacity-100 transition-opacity p-1">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group border border-transparent hover:border-outline-variant">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden">
+<img alt="Pizza" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A rustic, wood-fired truffle mushroom pizza sliced into pieces. The crust is blistered and golden brown, topped with melted mozzarella, savory wild mushrooms, and a drizzle of truffle oil. Shot from a slight angle under natural, diffused lighting to emphasize quality and freshness in a minimalist corporate design context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiXP3lxE7dbp34DZngkcF46srKVy81Q--fUvPaEqfJAz_a5rGp_l_4fMCBLGgoeTyPj4pCKLVhjzMzJURkTnEnxGI757oZ4NvoPsFkak654R2lcsX81161VLYi3VoaPyfk03i-mT9N15xCwftPKmylF4O4GCvUhLDjzRw7mWg5dRccK_eMvBcBZLBgOGJGzbIKNzz990zZ4YliJxAlrXk8IoEQ8Xw6b9yzys2MwHnuR9Cqq1bUk2emqd7lqUmLYEo9grIkf6e5Ss0"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Truffle Mushroom Pizza</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">$22.00</p>
+</div>
+<button class="text-primary opacity-0 group-hover:opacity-100 transition-opacity p-1">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Toast (Hidden by default, triggered via JS) -->
+<div class="fixed bottom-margin right-margin bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50" id="successToast">
+<span class="material-symbols-outlined text-secondary-container" data-icon="check_circle" data-weight="fill">check_circle</span>
+<div>
+<p class="font-label-md text-label-md">Order Placed Successfully</p>
+<p class="font-body-sm text-body-sm opacity-80">Order #ORD-8492 has been routed.</p>
+</div>
+<button class="ml-4 text-inverse-on-surface opacity-70 hover:opacity-100" id="closeToast">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+            const toast = document.getElementById('successToast');
+            const closeToastBtn = document.getElementById('closeToast');
+            let toastTimeout;
+
+            placeOrderBtn.addEventListener('click', () => {
+                // Show toast
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                
+                // Clear existing timeout if any
+                if(toastTimeout) clearTimeout(toastTimeout);
+                
+                // Auto hide after 4 seconds
+                toastTimeout = setTimeout(() => {
+                    hideToast();
+                }, 4000);
+            });
+
+            closeToastBtn.addEventListener('click', () => {
+                hideToast();
+                if(toastTimeout) clearTimeout(toastTimeout);
+            });
+
+            function hideToast() {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }
+        });
+    </script>
+</body></html>

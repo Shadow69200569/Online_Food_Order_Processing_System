@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Analytics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "secondary": "#006591",
+                      "outline": "#737686",
+                      "inverse-on-surface": "#f0f0fb",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#39b8fd",
+                      "surface": "#faf8ff",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "primary": "#004ac6",
+                      "tertiary-container": "#bc4800",
+                      "secondary-fixed": "#c9e6ff",
+                      "surface-container-high": "#e7e7f3",
+                      "inverse-surface": "#2e3039",
+                      "primary-container": "#2563eb",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "tertiary-fixed": "#ffdbcd",
+                      "surface-container-highest": "#e1e2ed",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#89ceff",
+                      "surface-bright": "#faf8ff",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#004666",
+                      "outline-variant": "#c3c6d7",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed": "#001e2f",
+                      "surface-tint": "#0053db",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "on-primary-fixed": "#00174b",
+                      "surface-dim": "#d9d9e5",
+                      "on-primary-container": "#eeefff",
+                      "inverse-primary": "#b4c5ff",
+                      "on-tertiary-fixed": "#360f00",
+                      "surface-variant": "#e1e2ed",
+                      "on-surface": "#191b23",
+                      "tertiary": "#943700",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#434655",
+                      "surface-container-low": "#f3f3fe",
+                      "background": "#faf8ff",
+                      "on-background": "#191b23",
+                      "surface-container": "#ededf9",
+                      "primary-fixed": "#dbe1ff",
+                      "on-tertiary-container": "#ffede6",
+                      "on-secondary-fixed-variant": "#004c6e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "24px",
+                      "stack-xs": "4px",
+                      "stack-md": "16px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "unit": "4px",
+                      "container-max": "1440px",
+                      "stack-sm": "8px",
+                      "margin-desktop": "32px",
+                      "stack-xl": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Shadows for Depth */
+        .shadow-level-1 {
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-high border-r border-outline-variant dark:border-outline shadow-none flex flex-col p-stack-md gap-stack-sm z-50 hidden md:flex">
+<div class="flex items-center gap-stack-sm mb-stack-lg p-stack-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-sm text-headline-sm overflow-hidden">
+<img alt="Organization Logo" class="w-full h-full object-cover" data-alt="A clean, modern corporate logo showing an abstract geometric shape in cool blues and whites, professional SaaS aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAUWNIhOIeQ2ppUSjZQ4uDNefFVstOqWM8wp1AFBN-zk7fz8YQCJdm4LhgpfcWI2aAjsntNGGO0Pt2TI6wKHd_rS-UbmdbfHOUWRPzp5RNpUtmndNB1yYVJclAuEgPwxyleebl7ELJyiN8kM28g9p523cwe5qWvs3O51KylEpiqBmiIzkUoY1QV-fdpVqOlRLjQ8ZXScsk6hXhhUlPmodnp1szMvKKk7CtC9mtqYxkFUT_Nv2qgtSfvhnGnYRebQ1zeZw7_torxwg"/>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">Enterprise OMS</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Global Logistics</p>
+</div>
+</div>
+<div class="flex flex-col gap-stack-xs flex-1">
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm text-on-surface-variant dark:text-outline-variant hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-all text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm text-on-surface-variant dark:text-outline-variant hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-all text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined">package_2</span>
+                Active Orders
+            </a>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm text-on-surface-variant dark:text-outline-variant hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-all text-label-md font-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+                History
+            </a>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg text-label-md font-label-md scale-95 duration-200" href="#">
+<span class="material-symbols-outlined filled">analytics</span>
+                Insights
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center w-full px-margin-desktop h-16 z-40 docked full-width top-0 sticky">
+<div class="flex items-center gap-stack-md">
+<!-- Mobile Menu Toggle (Visible only on mobile) -->
+<button class="md:hidden text-on-surface-variant p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-headline-sm font-headline-sm font-black text-primary dark:text-inverse-primary hidden md:block">
+                    OrderFlow Pro
+                </div>
+</div>
+<!-- Search Bar on Left -->
+<div class="flex-1 max-w-md mx-stack-lg hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent" placeholder="Search orders, items..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="p-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-stack-sm cursor-pointer border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a business executive in a modern corporate setting, clean lighting, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyYnW82E-FC_5Mml3dIj3tNwOJFDY0VHtd-O5najUWgoa-Zto6ZTX8aqr9mINjc7Dp2TcegGBDcVWuvgCOwD8Bv6L-sVIAZk-IWGKjZB3sDwvujou3dBVg_na_BjWTI43xb9hPi5pI3d-R6Si_gOlQVIbUPhgTn4wKb2uaCiD5qj_t3-sdIyzWsuh8s8PqeNhAEnApmLmHh1llW1L8-OYXodCHx5N7T630Ts2iUcd4vy1TCxe10pyPyFchJrrgEWIT_cavUkuxWxo"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-surface-bright">
+<div class="max-w-container-max mx-auto space-y-stack-lg">
+<!-- Page Header -->
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-stack-xs">Order Analytics</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Performance metrics and insights for your global logistics.</p>
+</div>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg shadow-level-1 border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-stack-md">
+<span class="text-label-md font-label-md text-on-surface-variant">Success Rate</span>
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<div>
+<div class="text-display-lg font-display-lg text-on-surface">98.2%</div>
+<div class="text-label-sm font-label-sm text-secondary mt-stack-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +1.2% vs last week
+                            </div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg shadow-level-1 border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-stack-md">
+<span class="text-label-md font-label-md text-on-surface-variant">Avg Prep Time</span>
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+</div>
+</div>
+<div>
+<div class="text-display-lg font-display-lg text-on-surface">12m</div>
+<div class="text-label-sm font-label-sm text-tertiary mt-stack-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_down</span> -2m vs last week
+                            </div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg shadow-level-1 border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-stack-md">
+<span class="text-label-md font-label-md text-on-surface-variant">Peak Order Hour</span>
+<div class="w-8 h-8 rounded-full bg-on-surface-variant/10 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+</div>
+<div>
+<div class="text-display-lg font-display-lg text-on-surface">7 PM</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-stack-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">info</span> Consistent for 3 days
+                            </div>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg">
+<!-- Line Chart -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg shadow-level-1 border border-outline-variant/30 lg:col-span-2">
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-stack-md">Daily Order Volume</h3>
+<div class="h-64 w-full relative">
+<canvas id="volumeChart"></canvas>
+</div>
+</div>
+<!-- Donut Chart -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg shadow-level-1 border border-outline-variant/30">
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-stack-md">Status Distribution</h3>
+<div class="h-64 w-full relative flex items-center justify-center">
+<canvas id="statusChart"></canvas>
+</div>
+</div>
+</div>
+<!-- Executive Summary List -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg shadow-level-1 border border-outline-variant/30">
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-stack-md">Top Performing Items</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50">
+<th class="py-stack-sm text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Item Name</th>
+<th class="py-stack-sm text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Category</th>
+<th class="py-stack-sm text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Orders</th>
+<th class="py-stack-sm text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/20 hover:bg-surface-container-low transition-colors">
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface font-medium">Logistics Tech Pack</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface-variant">Hardware</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface text-right">1,240</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface text-right">$45,200</td>
+</tr>
+<tr class="border-b border-outline-variant/20 hover:bg-surface-container-low transition-colors">
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface font-medium">Enterprise License Q3</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface-variant">Software</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface text-right">850</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface text-right">$102,000</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface font-medium">Premium Support Hours</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface-variant">Service</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface text-right">620</td>
+<td class="py-stack-md text-body-sm font-body-sm text-on-surface text-right">$31,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Chart Initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Volume Line Chart
+            const ctxVolume = document.getElementById('volumeChart').getContext('2d');
+            
+            // Create gradient for line chart
+            let gradient = ctxVolume.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(37, 99, 235, 0.2)'); // primary-container color approx
+            gradient.addColorStop(1, 'rgba(37, 99, 235, 0)');
+
+            new Chart(ctxVolume, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Order Volume',
+                        data: [120, 190, 150, 220, 180, 250, 210],
+                        borderColor: '#2563eb', // primary-container
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#2563eb',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e1e2ed', // outline-variant approx
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#737686', // outline
+                                font: { family: 'Inter', size: 12 }
+                            }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: {
+                                color: '#737686',
+                                font: { family: 'Inter', size: 12 }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Status Donut Chart
+            const ctxStatus = document.getElementById('statusChart').getContext('2d');
+            new Chart(ctxStatus, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Delivered', 'In Transit', 'Processing', 'Cancelled'],
+                    datasets: [{
+                        data: [65, 20, 10, 5],
+                        backgroundColor: [
+                            '#004ac6', // primary
+                            '#39b8fd', // secondary-container
+                            '#d9d9e5', // surface-dim
+                            '#ba1a1a'  // error
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#434655', // on-surface-variant
+                                font: { family: 'Inter', size: 12 },
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

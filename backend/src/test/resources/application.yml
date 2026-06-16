@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:saffron_spice_test;DB_CLOSE_DELAY=-1
+    username: sa
+    password: sa
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  activemq:
+    broker-url: vm://testbroker_${random.uuid}?broker.persistent=false
+    in-memory: true
+
+# Camunda is enabled in tests so RuntimeService beans load correctly, database is H2 schema update
+camunda.bpm:
+  enabled: true
+  database:
+    schema-update: true
+  job-execution:
+    enabled: false # disable job execution in tests to avoid thread polling conflicts

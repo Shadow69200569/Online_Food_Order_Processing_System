@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Tracking (Failure) - OrderFlow Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#6cf8bb",
+                        "on-surface-variant": "#45474c",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary": "#201100",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-primary-container": "#8590a6",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#c88000",
+                        "tertiary-container": "#3c2300",
+                        "surface-tint": "#545f73",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed": "#002113",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "inverse-primary": "#bcc7de",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#1e293b",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006c49",
+                        "primary": "#091426",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary-fixed": "#6ffbbe",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed": "#111c2d",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "outline": "#75777d",
+                        "primary-fixed": "#d8e3fb",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffddb8",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-secondary-container": "#00714d",
+                        "outline-variant": "#c5c6cd",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-dim": "#cbdbf5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "margin": "32px",
+                        "base": "4px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "xs": "8px",
+                        "gutter": "24px",
+                        "xl": "64px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen py-md px-sm bg-surface dark:bg-primary w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline">
+<div class="mb-lg px-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">OrderFlow</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise SaaS</p>
+</div>
+<button class="mb-md mx-sm py-sm px-md bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-xs hover:bg-surface-tint transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Order
+        </button>
+<ul class="flex flex-col gap-xs flex-1">
+<li class="rounded-lg cursor-pointer transition-all hover:bg-surface-container-lowest dark:hover:bg-surface-container-high">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant dark:text-outline-variant font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li class="rounded-lg cursor-pointer transition-all bg-surface-container-low dark:bg-primary-container border-r-2 border-primary dark:border-secondary-fixed text-primary dark:text-secondary-fixed font-bold active:scale-95 duration-150">
+<a class="flex items-center gap-sm px-md py-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                    Orders
+                </a>
+</li>
+<li class="rounded-lg cursor-pointer transition-all hover:bg-surface-container-lowest dark:hover:bg-surface-container-high">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant dark:text-outline-variant font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                    Workflow Tracking
+                </a>
+</li>
+<li class="rounded-lg cursor-pointer transition-all hover:bg-surface-container-lowest dark:hover:bg-surface-container-high">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant dark:text-outline-variant font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Analytics
+                </a>
+</li>
+<li class="rounded-lg cursor-pointer transition-all hover:bg-surface-container-lowest dark:hover:bg-surface-container-high">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant dark:text-outline-variant font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">description</span>
+                    Reports
+                </a>
+</li>
+<li class="rounded-lg cursor-pointer transition-all hover:bg-surface-container-lowest dark:hover:bg-surface-container-high">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant dark:text-outline-variant font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="mt-auto border-t border-outline-variant dark:border-outline pt-sm">
+<ul class="flex flex-col gap-xs">
+<li class="rounded-lg cursor-pointer transition-all hover:bg-surface-container-lowest dark:hover:bg-surface-container-high">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant dark:text-outline-variant font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+                        Support
+                    </a>
+</li>
+<li class="rounded-lg cursor-pointer transition-all hover:bg-surface-container-lowest dark:hover:bg-surface-container-high">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant dark:text-outline-variant font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                        Sign Out
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center px-sm w-full sticky top-0 z-50 bg-surface-container-lowest dark:bg-primary h-16 border-b border-outline-variant dark:border-outline">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">OrderFlow Pro</h1>
+<div class="flex items-center gap-sm">
+<button class="p-xs rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant dark:text-outline-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant dark:text-outline-variant">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoUkDnfTcIBFcMY7uvysVTkF6H3oRIoJaOBXNsg-QaKu8h8Zwsda03S8h6twFKC5rfnGLgUXgDUakGfZswq6rdtGxgf-9cdvbQ2dx_4OjOgnwey7rQnfx0NlnQ5EH83CM049r2yjYBS95rlcGPwojzZ9-hIO8PjqDyth44KOZS3XcH4FynraAx0ETSsGdMqHyNQTb7dbffFFyJIediYlja7w-s1iE5buPDfg2j-C43bOtHY-rOrS6hbQM6akJstWOBShAAMU3vytA"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-md md:p-lg max-w-[1280px] w-full mx-auto">
+<!-- Breadcrumbs -->
+<div class="mb-sm flex items-center gap-xs font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Orders</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-semibold text-on-surface">ORD-2023-8891</span>
+</div>
+<!-- Page Header -->
+<div class="mb-lg flex justify-between items-end flex-wrap gap-sm">
+<div>
+<h2 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface">Order ORD-2023-8891</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Placed on Oct 24, 2023 at 14:32 PST</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-surface-container-low transition-colors">
+                        Download Invoice
+                    </button>
+</div>
+</div>
+<!-- Cancellation Banner -->
+<div class="mb-lg bg-error-container border border-error rounded-xl p-md flex items-start gap-md">
+<span class="material-symbols-outlined text-error text-[28px] mt-xs" style="font-variation-settings: 'FILL' 1;">error</span>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-error mb-xs">Order Processing Failed</h3>
+<p class="font-body-md text-body-md text-on-error-container mb-sm">We were unable to process the payment for this order. The transaction was declined by your financial institution.</p>
+<div class="bg-surface-container-lowest/50 rounded-lg p-sm border border-error/20 inline-block mb-md">
+<p class="font-label-md text-label-md text-on-error-container flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                            Reason: Insufficient Funds
+                        </p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-surface-tint transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">credit_card</span>
+                            Update Payment Method
+                        </button>
+<button class="bg-transparent border border-error text-error font-label-md text-label-md py-sm px-md rounded-lg hover:bg-error/10 transition-colors">
+                            Cancel Order Entirely
+                        </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-gutter">
+<!-- Left Column: Workflow Tracking -->
+<div class="lg:col-span-8">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Workflow Status</h3>
+<!-- Vertical Stepper -->
+<div class="relative pl-xs">
+<!-- Line connecting steps -->
+<div class="absolute left-[19px] top-6 bottom-6 w-[2px] bg-outline-variant"></div>
+<!-- Step 1: Order Placed (Success) -->
+<div class="relative flex items-start gap-md mb-lg">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center z-10 border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-on-secondary-container text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex-1 pt-xs">
+<div class="flex justify-between items-center mb-xs">
+<h4 class="font-label-md text-label-md text-on-surface">Order Placed</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oct 24, 14:32</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Order received and inventory reserved.</p>
+</div>
+</div>
+<!-- Step 2: Payment Processing (Success) -->
+<div class="relative flex items-start gap-md mb-lg">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center z-10 border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-on-secondary-container text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex-1 pt-xs">
+<div class="flex justify-between items-center mb-xs">
+<h4 class="font-label-md text-label-md text-on-surface">Payment Initiated</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oct 24, 14:33</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Secure connection established with payment gateway.</p>
+</div>
+</div>
+<!-- Step 3: Payment Failed (Error) -->
+<div class="relative flex items-start gap-md mb-lg">
+<div class="w-8 h-8 rounded-full bg-error flex items-center justify-center z-10 border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-on-error text-[18px]" style="font-variation-settings: 'FILL' 1;">close</span>
+</div>
+<div class="flex-1 pt-xs">
+<div class="flex justify-between items-center mb-xs">
+<h4 class="font-label-md text-label-md text-error">Payment Failed</h4>
+<span class="font-body-sm text-body-sm text-error">Oct 24, 14:35</span>
+</div>
+<div class="bg-error-container/30 border border-error-container rounded-lg p-sm mt-xs">
+<p class="font-body-sm text-body-sm text-on-surface">Gateway Response: <span class="font-semibold">Declined - Insufficient Funds (Code: 204)</span></p>
+</div>
+</div>
+</div>
+<!-- Step 4: Cancelled (Inactive) -->
+<div class="relative flex items-start gap-md">
+<div class="w-8 h-8 rounded-full bg-surface-variant border-2 border-outline-variant flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-outline text-[18px]">do_not_disturb_on</span>
+</div>
+<div class="flex-1 pt-xs">
+<div class="flex justify-between items-center mb-xs">
+<h4 class="font-label-md text-label-md text-outline">Order Cancelled</h4>
+<span class="font-body-sm text-body-sm text-outline-variant">Pending</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline-variant">Awaiting user action to resolve or cancel completely.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Summary & Info -->
+<div class="lg:col-span-4 flex flex-col gap-md">
+<!-- Order Summary Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Order Summary</h3>
+<ul class="flex flex-col gap-sm mb-md pb-md border-b border-outline-variant">
+<li class="flex justify-between items-start">
+<div>
+<p class="font-body-md text-body-md text-on-surface">Enterprise Server Rack</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: ESR-992-B</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface">$4,500.00</span>
+</li>
+<li class="flex justify-between items-start">
+<div>
+<p class="font-body-md text-body-md text-on-surface">Premium Support SLA</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">12 Months</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface">$1,200.00</span>
+</li>
+</ul>
+<div class="flex flex-col gap-xs mb-md">
+<div class="flex justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Subtotal</span>
+<span class="font-body-sm text-body-sm text-on-surface">$5,700.00</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tax (8.5%)</span>
+<span class="font-body-sm text-body-sm text-on-surface">$484.50</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Shipping</span>
+<span class="font-body-sm text-body-sm text-on-surface">Calculated post-payment</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-sm border-t border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface">Total Due</span>
+<span class="font-headline-md text-headline-md text-on-surface">$6,184.50</span>
+</div>
+</div>
+<!-- Customer Info Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Customer Details</h3>
+<div class="flex items-center gap-sm mb-md">
+<img alt="TechCorp Logo" class="w-10 h-10 rounded-lg border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0E7BTmz-88fTuIA8G8lgiyIqw0P9ORnqWGmVOKMVVWEOEZU84XZH7tkmbBCWkVJsAxQuSbJL66sjilCfpt3mBVKlZgqKrp-NSRfd4PrL9VifZAG0qPyS7FslmJf2bZngGPmTlcLFyk_KEAW5aMAXVJJcOYV6unC0ahihkbyU_DydlHAdv2CpWLNvbmZ-KoJrMQxRp6vht-eI_REkHdCp7RG_B65XaeZrdAMJRr9wM0J3XDrXIQXvVwDjzX0EqCQHSn5WbHXFJGNw"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">TechCorp Industries</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: CUS-88192</p>
+</div>
+</div>
+<div class="space-y-sm">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Contact</span>
+<span class="font-body-sm text-body-sm text-on-surface">billing@techcorp.com</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Payment Attempted</span>
+<div class="flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">credit_card</span>
+<span class="font-body-sm text-body-sm text-on-surface">Visa ending in 4242</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

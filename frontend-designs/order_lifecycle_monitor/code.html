@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrderFlow Pro | System Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary-fixed-variant": "#3c475a",
+            "tertiary-container": "#3c2300",
+            "primary-fixed-dim": "#bcc7de",
+            "inverse-surface": "#213145",
+            "on-surface": "#0b1c30",
+            "on-secondary-container": "#00714d",
+            "on-tertiary-container": "#c88000",
+            "on-primary-container": "#8590a6",
+            "tertiary-fixed": "#ffddb8",
+            "on-secondary-fixed": "#002113",
+            "on-error": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "on-primary-fixed": "#111c2d",
+            "on-error-container": "#93000a",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-bright": "#f8f9ff",
+            "surface": "#f8f9ff",
+            "primary": "#091426",
+            "surface-tint": "#545f73",
+            "on-surface-variant": "#45474c",
+            "surface-dim": "#cbdbf5",
+            "outline": "#75777d",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#201100",
+            "secondary": "#006c49",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary-fixed": "#2a1700",
+            "on-tertiary": "#ffffff",
+            "on-background": "#0b1c30",
+            "on-tertiary-fixed-variant": "#653e00",
+            "secondary-fixed-dim": "#4edea3",
+            "primary-container": "#1e293b",
+            "background": "#f8f9ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-container": "#e5eeff",
+            "primary-fixed": "#d8e3fb",
+            "on-secondary-fixed-variant": "#005236",
+            "outline-variant": "#c5c6cd",
+            "secondary-fixed": "#6ffbbe",
+            "surface-variant": "#d3e4fe",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#bcc7de",
+            "secondary-container": "#6cf8bb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "xs": "8px",
+            "md": "24px",
+            "max-width": "1280px",
+            "lg": "40px",
+            "xl": "64px",
+            "sm": "16px",
+            "gutter": "24px",
+            "margin": "32px",
+            "base": "4px"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-xl": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .micro-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .7; transform: scale(1.1); }
+    }
+    .status-line {
+      background: repeating-linear-gradient(90deg, #E2E8F0 0, #E2E8F0 8px, transparent 8px, transparent 16px);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar Shell -->
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant h-16 flex justify-between items-center px-margin">
+<div class="flex items-center gap-8">
+<h1 class="text-headline-md font-headline-md text-primary tracking-tight">OrderFlow Pro</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-body-md transition-colors hover:bg-surface-container-low px-3 py-2 rounded-lg text-on-surface-variant" href="#">Dashboard</a>
+<a class="font-body-md text-body-md transition-colors hover:bg-surface-container-low px-3 py-2 rounded-lg text-on-surface-variant" href="#">Orders</a>
+<a class="font-body-md text-body-md transition-colors px-3 py-2 rounded-lg text-primary font-bold border-b-2 border-primary" href="#">Monitoring</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-surface-container-low">help</button>
+<button class="material-symbols-outlined text-primary cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-surface-container-low">settings</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgk-jHrD5R7ZQhq5zwS9ZzGXBuAHSJeRL4cz-ImxTcYo0PREaDKEM4r2_OhbCj378_ADI6pFIYh_sYIaBiIHJArim2hiaXUu55yYnlzdC0fnqxVeP-83pFVEn3VaC3iT_28-vMIjk_c6dxQDpe51BUH-7BXyC_vTe0lHXMTiJcPTjgmJ0VM49e8j6FBDbBTOUMl3xdpGhr2MOicUo9YkWJwyT-ve29aKpZESuwG65QqD-c5RhCRmAnIvYmvUg2npohsZdJwpK6BwM"/>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-16 h-full w-64 bg-surface-container-low border-r border-outline-variant hidden md:flex flex-col py-4 px-4 gap-2">
+<div class="mb-6 px-2">
+<div class="flex items-center gap-3">
+<img alt="System Operator" class="w-10 h-10 rounded-lg bg-surface-container-high p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZmGxIVi7aPZl6wFNZKlAtP1Od2kQeo7cke5hM3ThJzJsEmZSTAAAtYAJs4a3Z1JhCBVJ0UiBTTtkG7tpnKSp8yH-Qj-hJ1ltsrkKLjt_87_KTdg10c7CCjZ2vcT-uE6VkY50BJ0GHWxhIUAxNlSNPuPq3Pla7oVjJluVa7CmWjAJtAo7lFHxws3Lp2uOZxaQNUzOy4uOgh8huC7Kdc_tFD5sWs8o-M5e0RupzPjZlLMvATrKG6ihoLp1h7z4auRcX1M9yLTd0yHU"/>
+<div>
+<p class="font-label-md text-label-md text-primary">Admin Terminal</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">System Operator</p>
+</div>
+</div>
+</div>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-md text-label-md">Kitchen</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">moped</span>
+<span class="font-label-md text-label-md">Delivery</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-primary font-bold bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitor_heart</span>
+<span class="font-label-md text-label-md">Monitoring</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-margin overflow-y-auto">
+<div class="max-w-max-width mx-auto">
+<!-- Header & Stats -->
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">System Lifecycle Monitor</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time health and throughput across microservices.</p>
+</div>
+<div class="flex gap-xs">
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full font-label-md text-label-md flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary rounded-full micro-pulse"></span>
+              All Systems Operational
+            </span>
+<span class="bg-primary-container text-white px-3 py-1 rounded-full font-label-md text-label-md">
+              99.98% Uptime
+            </span>
+</div>
+</div>
+<!-- Pipeline Flow (Bento Style) -->
+<div class="relative mb-xl overflow-x-auto pb-4">
+<div class="flex min-w-[1000px] items-center justify-between px-8 py-12 bg-white border border-outline-variant rounded-xl shadow-sm">
+<!-- Connector Line Background -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] status-line -z-0 -translate-y-1/2 opacity-30"></div>
+<!-- Service Node 1: Order -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-16 h-16 bg-surface-container-lowest border-2 border-primary rounded-xl flex items-center justify-center shadow-lg transition-transform group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-3xl">shopping_cart</span>
+<div class="absolute -top-2 -right-2 bg-secondary text-white text-[10px] px-1.5 py-0.5 rounded-full border-2 border-white">HEALTHY</div>
+</div>
+<div class="mt-4 text-center">
+<p class="font-label-md text-label-md text-primary">Order Service</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">42 Incoming/min</p>
+<div class="mt-2 py-1 px-3 bg-surface-container-low rounded-lg inline-block border border-outline-variant">
+<span class="font-bold text-primary">18</span> <span class="text-xs text-on-surface-variant">Processing</span>
+</div>
+</div>
+</div>
+<!-- Arrow -->
+<div class="text-outline-variant"><span class="material-symbols-outlined">trending_flat</span></div>
+<!-- Service Node 2: Payment -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-16 h-16 bg-surface-container-lowest border border-outline-variant rounded-xl flex items-center justify-center shadow-sm transition-transform group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-3xl">payments</span>
+</div>
+<div class="mt-4 text-center">
+<p class="font-label-md text-label-md text-primary">Payment Service</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Latency: 120ms</p>
+<div class="mt-2 py-1 px-3 bg-surface-container-low rounded-lg inline-block border border-outline-variant">
+<span class="font-bold text-primary">3</span> <span class="text-xs text-on-surface-variant">In Escrow</span>
+</div>
+</div>
+</div>
+<!-- Arrow -->
+<div class="text-outline-variant"><span class="material-symbols-outlined">trending_flat</span></div>
+<!-- Service Node 3: Kitchen -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-16 h-16 bg-primary-container rounded-xl flex items-center justify-center shadow-lg transition-transform group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-white text-3xl">restaurant</span>
+<div class="absolute -bottom-2 w-max bg-secondary text-white text-[10px] px-2 py-0.5 rounded-full border-2 border-white">HIGH LOAD</div>
+</div>
+<div class="mt-4 text-center">
+<p class="font-label-md text-label-md text-primary">Kitchen Service</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">8 Prep Stations</p>
+<div class="mt-2 py-1 px-3 bg-primary-container text-white rounded-lg inline-block">
+<span class="font-bold">12</span> <span class="text-xs opacity-80">Cooking</span>
+</div>
+</div>
+</div>
+<!-- Arrow -->
+<div class="text-outline-variant"><span class="material-symbols-outlined">trending_flat</span></div>
+<!-- Service Node 4: Delivery -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-16 h-16 bg-surface-container-lowest border border-outline-variant rounded-xl flex items-center justify-center shadow-sm transition-transform group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-3xl">moped</span>
+</div>
+<div class="mt-4 text-center">
+<p class="font-label-md text-label-md text-primary">Delivery Service</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Avg. 18 min</p>
+<div class="mt-2 py-1 px-3 bg-surface-container-low rounded-lg inline-block border border-outline-variant">
+<span class="font-bold text-primary">5</span> <span class="text-xs text-on-surface-variant">On Road</span>
+</div>
+</div>
+</div>
+<!-- Arrow -->
+<div class="text-outline-variant"><span class="material-symbols-outlined">trending_flat</span></div>
+<!-- Service Node 5: Success -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-16 h-16 bg-secondary/10 border-2 border-secondary rounded-xl flex items-center justify-center shadow-lg transition-transform group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-secondary text-3xl">task_alt</span>
+</div>
+<div class="mt-4 text-center">
+<p class="font-label-md text-label-md text-primary">Delivered</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Goal: 98.2%</p>
+<div class="mt-2 py-1 px-3 bg-secondary/20 text-secondary rounded-lg inline-block border border-secondary/30">
+<span class="font-bold">894</span> <span class="text-xs">Today</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Log Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Live Transition Log -->
+<div class="lg:col-span-2 bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low/30">
+<h3 class="font-headline-md text-headline-md text-primary">Live Transition Log</h3>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">RECEIVING LIVE DATA</span>
+</div>
+</div>
+<div class="divide-y divide-outline-variant max-h-[500px] overflow-y-auto" id="transition-log">
+<!-- Log Entry 1 -->
+<div class="p-4 hover:bg-surface-container-low transition-colors flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm">moped</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Order #8821 Transitioned to Delivery</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kitchen Service → Delivery Service</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-primary">09:42:12</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Success</p>
+</div>
+</div>
+<!-- Log Entry 2 -->
+<div class="p-4 hover:bg-surface-container-low transition-colors flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">restaurant</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Order #8824 Transitioned to Kitchen</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Payment Service → Kitchen Service</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-primary">09:41:55</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Success</p>
+</div>
+</div>
+<!-- Log Entry 3 -->
+<div class="p-4 hover:bg-surface-container-low transition-colors flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-sm">payments</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-error">Payment Retry for Order #8819</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Attempt 2/3 - Payment Service</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-error font-bold">09:41:30</p>
+<p class="text-[10px] text-error uppercase">Warning</p>
+</div>
+</div>
+<!-- Log Entry 4 -->
+<div class="p-4 hover:bg-surface-container-low transition-colors flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">shopping_cart</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">New Order Received #8825</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">External API → Order Service</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-primary">09:41:10</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Success</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Microservice Health Board -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-sm p-6">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Service Health</h3>
+<div class="space-y-6">
+<!-- Service 1 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary">Order API</span>
+<span class="text-secondary font-bold text-xs">99.9%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-full"></div>
+</div>
+</div>
+<!-- Service 2 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary">Payment Engine</span>
+<span class="text-secondary font-bold text-xs">99.4%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[99%]"></div>
+</div>
+</div>
+<!-- Service 3 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary">Kitchen Dispatch</span>
+<span class="text-tertiary-fixed-variant text-amber-600 font-bold text-xs">88.2%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-amber-500 w-[88%]"></div>
+</div>
+</div>
+<!-- Service 4 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary">Courier Mesh</span>
+<span class="text-secondary font-bold text-xs">100%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-full"></div>
+</div>
+</div>
+</div>
+<!-- Insights Card -->
+<div class="mt-8 p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="font-label-md text-label-md">System Insight</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kitchen Service is experiencing higher than normal latency (2.4s). Resource scaling recommended for prep-v3 cluster.</p>
+<button class="mt-4 w-full py-2 bg-primary text-white font-label-md text-label-md rounded-lg hover:opacity-90 transition-opacity">Auto-Scale Now</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer Shell -->
+<footer class="w-full py-4 bg-surface-container-lowest border-t border-outline-variant mt-xl">
+<div class="flex justify-between items-center px-margin max-w-max-width mx-auto">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-primary">OrderFlow Pro</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 OrderFlow Pro. All rights reserved.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors underline decoration-outline-variant" href="#">System Status</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors underline decoration-outline-variant" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors underline decoration-outline-variant" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+<script>
+    // Simple logic to add a new log entry periodically to simulate real-time
+    const logContainer = document.getElementById('transition-log');
+    const orderNumbers = [8826, 8827, 8828, 8829, 8830];
+    const states = [
+      { label: 'Transitioned to Kitchen', from: 'Payment Service', to: 'Kitchen Service', icon: 'restaurant', color: 'surface-container-highest' },
+      { label: 'Transitioned to Delivery', from: 'Kitchen Service', to: 'Delivery Service', icon: 'moped', color: 'secondary-container' },
+      { label: 'Payment Confirmed', from: 'Order Service', to: 'Payment Service', icon: 'payments', color: 'surface-container-low' },
+      { label: 'Delivered to Customer', from: 'Delivery Service', to: 'Success Node', icon: 'task_alt', color: 'secondary-container' }
+    ];
+
+    setInterval(() => {
+      const randomOrder = orderNumbers[Math.floor(Math.random() * orderNumbers.length)];
+      const randomState = states[Math.floor(Math.random() * states.length)];
+      const time = new Date().toLocaleTimeString([], { hour12: false });
+      
+      const entry = document.createElement('div');
+      entry.className = 'p-4 hover:bg-surface-container-low transition-colors flex items-center justify-between opacity-0 translate-x-4 transition-all duration-500';
+      entry.innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-8 h-8 rounded-full bg-${randomState.color} flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-sm">${randomState.icon}</span>
+          </div>
+          <div>
+            <p class="font-label-md text-label-md text-primary">Order #${randomOrder} ${randomState.label}</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">${randomState.from} &rarr; ${randomState.to}</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-label-sm font-label-sm text-primary">${time}</p>
+          <p class="text-[10px] text-on-surface-variant uppercase">Success</p>
+        </div>
+      `;
+      
+      logContainer.prepend(entry);
+      setTimeout(() => {
+        entry.classList.remove('opacity-0', 'translate-x-4');
+      }, 50);
+
+      // Keep only top 10 logs
+      if (logContainer.children.length > 10) {
+        logContainer.removeChild(logContainer.lastChild);
+      }
+    }, 4000);
+  </script>
+</body></html>

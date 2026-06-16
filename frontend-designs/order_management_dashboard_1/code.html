@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CulinaryFlow - Order Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#bcc7de",
+                      "surface-container": "#e5eeff",
+                      "surface-variant": "#d3e4fe",
+                      "surface": "#f8f9ff",
+                      "on-secondary-fixed": "#002113",
+                      "on-tertiary-container": "#c88000",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "primary": "#091426",
+                      "on-surface-variant": "#45474c",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-primary-container": "#8590a6",
+                      "inverse-surface": "#213145",
+                      "surface-dim": "#cbdbf5",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-secondary-container": "#00714d",
+                      "outline-variant": "#c5c6cd",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#6cf8bb",
+                      "primary-container": "#1e293b",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#0b1c30",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-background": "#0b1c30",
+                      "secondary": "#006c49",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary-container": "#3c2300",
+                      "surface-container-high": "#dce9ff",
+                      "on-primary-fixed": "#111c2d",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary": "#201100",
+                      "surface-tint": "#545f73",
+                      "background": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#bcc7de",
+                      "outline": "#75777d",
+                      "primary-fixed": "#d8e3fb",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#3c475a",
+                      "tertiary-fixed": "#ffddb8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "base": "4px",
+                      "gutter": "24px",
+                      "sm": "16px",
+                      "xl": "64px",
+                      "lg": "40px",
+                      "max-width": "1280px",
+                      "xs": "8px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Inter"],
+                      "label-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .spin-slow {
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Custom Scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-primary-container font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed docked full-height left-0 w-64 border-r border-outline-variant dark:border-on-primary-fixed-variant flat no shadows flex flex-col h-full py-md px-sm gap-base shrink-0 z-20">
+<div class="mb-lg px-4 flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="restaurant" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">CulinaryFlow</span>
+</div>
+<div class="flex-1 flex flex-col gap-sm">
+<a class="bg-primary dark:bg-primary-fixed text-on-primary dark:text-on-primary-fixed rounded-xl flex items-center gap-sm px-4 py-3 scale-98 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-primary flex items-center gap-sm px-4 py-3 rounded-xl hover:bg-surface-variant dark:hover:bg-on-primary-fixed-variant transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="Map">map</span>
+                Live Tracking
+            </a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-primary flex items-center gap-sm px-4 py-3 rounded-xl hover:bg-surface-variant dark:hover:bg-on-primary-fixed-variant transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                Order History
+            </a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-primary flex items-center gap-sm px-4 py-3 rounded-xl hover:bg-surface-variant dark:hover:bg-on-primary-fixed-variant transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+                Performance
+            </a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-primary flex items-center gap-sm px-4 py-3 rounded-xl hover:bg-surface-variant dark:hover:bg-on-primary-fixed-variant transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-md">
+<div class="flex items-center gap-sm px-4 mb-sm">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Store Manager" class="w-full h-full object-cover" data-alt="A close up professional headshot portrait of a mature male store manager in a brightly lit modern kitchen environment. The manager wears a crisp white chef coat, smiling confidently with a calm, professional demeanor. High quality commercial photography, clean corporate aesthetic, soft cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaLhlAjlCwT28oC2EoBzcAA017WVTOp8sOzKVCHSVvm3JgZPDvP-Uxj753Dob5-XLX51Y6nkCa1_Dr2ShSRiAp8blNDM5_6j0t3JN0O6JU_fQQFmJR1GRMOtK7O-1nizXhfuKy3eLnKLdxRX532caPu0QwFtb8zbVlrvT0hSX-UFPiP7rmNrxDgv5tDRlI1BQeagUsxjUSetgT7G8bMypBLj8i2IMkDpmsFUfEKwmSSDOajtlqmNucDQWM3pFFR1YNYiV9L9AYVfw"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Main Kitchen</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Terminal #04</div>
+</div>
+</div>
+<button class="w-full bg-surface-container border border-outline-variant text-primary font-label-md text-label-md py-2 rounded-xl hover:bg-surface-variant transition-colors flex justify-center items-center gap-xs">
+                Quick Report
+            </button>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- TopAppBar Contextual Header -->
+<header class="bg-surface dark:bg-primary border-b border-outline-variant dark:border-primary-container h-16 flex items-center justify-between px-margin shrink-0 z-10">
+<h1 class="font-headline-lg text-headline-lg text-primary">Order Dashboard</h1>
+<div class="flex items-center gap-md">
+<!-- Polling Indicator -->
+<div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant" id="sync-indicator">
+<span class="material-symbols-outlined text-[16px] spin-slow" data-icon="sync">sync</span>
+<span>Live Sync</span>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-inverse-surface transition-colors flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    New Order
+                </button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-margin bg-[#F8FAFC]">
+<div class="max-w-max-width mx-auto flex flex-col gap-lg">
+<!-- Live Orders Section -->
+<section>
+<div class="bg-white rounded-xl border border-outline-variant overflow-hidden">
+<!-- Filter/Search Bar (Optional extension for professional feel) -->
+<div class="p-sm border-b border-outline-variant flex justify-between items-center bg-[#F8FAFC]">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-3 py-2 bg-white border border-outline-variant rounded-lg font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search orders..." type="text"/>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-3 py-1.5 border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-colors bg-white">
+<span class="material-symbols-outlined text-[16px]" data-icon="filter_list">filter_list</span>
+                                    Filter
+                                </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#F8FAFC] border-b border-outline-variant">
+<th class="px-sm py-3 font-label-md text-label-md text-on-surface-variant font-medium">Order ID</th>
+<th class="px-sm py-3 font-label-md text-label-md text-on-surface-variant font-medium">Customer</th>
+<th class="px-sm py-3 font-label-md text-label-md text-on-surface-variant font-medium">Items</th>
+<th class="px-sm py-3 font-label-md text-label-md text-on-surface-variant font-medium">Amount</th>
+<th class="px-sm py-3 font-label-md text-label-md text-on-surface-variant font-medium">Status</th>
+<th class="px-sm py-3 font-label-md text-label-md text-on-surface-variant font-medium">Time</th>
+<th class="px-sm py-3 font-label-md text-label-md text-on-surface-variant font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-[#F1F5F9]" id="order-table-body">
+<!-- Rows will be injected via JS -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Order Details & Workflow Canvas (Bento Grid Style) -->
+<section class="hidden grid-cols-12 gap-gutter opacity-0 transition-opacity duration-300" id="order-details-canvas">
+<!-- Main Details Card -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-outline-variant p-md">
+<div class="flex justify-between items-start border-b border-[#F1F5F9] pb-sm mb-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-sm">
+                                    Order <span id="detail-order-id">#ORD-000</span>
+</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="detail-customer-name">Customer Name</p>
+</div>
+<div id="detail-status-badge">
+<!-- Badge injected here -->
+</div>
+</div>
+<!-- Workflow Stepper -->
+<div class="py-md px-sm bg-surface-container-low rounded-lg border border-[#F1F5F9] mb-md relative overflow-hidden">
+<!-- Decorative background pattern for a professional touch -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 16px 16px;"></div>
+<div class="relative z-10 flex items-center justify-between">
+<!-- Steps will be generated by JS -->
+<div class="flex w-full items-center" id="workflow-stepper">
+<!-- Template for steps injected here -->
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md mt-lg">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-sm uppercase tracking-wider text-xs">Order Items</h3>
+<ul class="space-y-2 font-body-sm text-body-sm" id="detail-items-list">
+<!-- Items injected here -->
+</ul>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-sm uppercase tracking-wider text-xs">Delivery Note</h3>
+<p class="font-body-sm text-body-sm text-on-surface bg-[#F8FAFC] p-3 rounded border border-[#F1F5F9]" id="detail-notes">
+                                    Leave at front door.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Summary Card -->
+<div class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-outline-variant p-md flex flex-col">
+<h3 class="font-headline-md text-headline-md text-primary border-b border-[#F1F5F9] pb-sm mb-sm">Summary</h3>
+<div class="flex-1">
+<div class="flex justify-between py-2 font-body-sm text-body-sm">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="text-on-surface font-medium" id="detail-subtotal">$0.00</span>
+</div>
+<div class="flex justify-between py-2 font-body-sm text-body-sm">
+<span class="text-on-surface-variant">Tax &amp; Fees</span>
+<span class="text-on-surface font-medium">$4.50</span>
+</div>
+<div class="flex justify-between py-2 border-t border-[#F1F5F9] mt-2 pt-2 font-label-md text-label-md text-primary">
+<span>Total</span>
+<span id="detail-total">$0.00</span>
+</div>
+</div>
+<div class="mt-auto pt-md flex gap-sm">
+<button class="flex-1 bg-surface-container border border-outline-variant text-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-surface-variant transition-colors">
+                                Print Receipt
+                            </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-inverse-surface transition-colors" onclick="advanceOrderStatus()">
+                                Advance Status
+                            </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-xl border-t border-outline-variant dark:border-primary-container pt-md pb-lg flex justify-between items-center w-full max-w-max-width mx-auto">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 CulinaryFlow Order Management System. Proprietary and Confidential.</span>
+<div class="flex gap-md font-label-sm text-label-sm">
+<a class="text-on-surface-variant hover:underline decoration-primary transition-colors" href="#">System Status</a>
+<a class="text-on-surface-variant hover:underline decoration-primary transition-colors" href="#">API Docs</a>
+<a class="text-on-surface-variant hover:underline decoration-primary transition-colors" href="#">Internal Support</a>
+</div>
+</footer>
+</div>
+</main>
+<script>
+        // --- Mock Data & API ---
+        const WORKFLOW_STAGES = ['PLACED', 'PAYMENT', 'KITCHEN', 'DELIVERY', 'DELIVERED'];
+        
+        let mockOrders = [
+            { id: 'ORD-1042', customer: 'Sarah Jenkins', items: '2x Truffle Burger, 1x Fries', amount: '$42.50', status: 'KITCHEN', time: '10:42 AM', notes: 'No pickles on one burger.' },
+            { id: 'ORD-1043', customer: 'Michael Chen', items: '1x Spicy Tuna Bowl', amount: '$18.00', status: 'PAYMENT', time: '10:45 AM', notes: 'Extra spicy mayo on side.' },
+            { id: 'ORD-1044', customer: 'Emma Thompson', items: 'Family Pasta Combo', amount: '$65.00', status: 'PLACED', time: '10:48 AM', notes: 'Please include utensils.' },
+            { id: 'ORD-1040', customer: 'David Rodriguez', items: '1x Vegan Wrap, 1x Smoothie', amount: '$22.00', status: 'DELIVERED', time: '10:15 AM', notes: '' },
+            { id: 'ORD-1041', customer: 'Alex Kim', items: '3x Fish Tacos', amount: '$27.50', status: 'DELIVERY', time: '10:20 AM', notes: 'Gate code 4921' }
+        ];
+
+        let selectedOrderId = null;
+
+        // --- Helper Functions ---
+        function getStatusColor(status) {
+            switch(status) {
+                case 'PLACED': return { bg: 'bg-surface-variant', text: 'text-on-surface', dot: 'bg-on-surface-variant' };
+                case 'PAYMENT': return { bg: 'bg-surface-container-high', text: 'text-primary', dot: 'bg-primary' }; // Blue-ish theme default
+                case 'KITCHEN': return { bg: 'bg-[#ffedd5]', text: 'text-[#c2410c]', dot: 'bg-[#ea580c]' }; // Orange theme
+                case 'DELIVERY': return { bg: 'bg-[#e0e7ff]', text: 'text-[#4338ca]', dot: 'bg-[#4f46e5]' }; // Indigo theme
+                case 'DELIVERED': return { bg: 'bg-[#dcfce7]', text: 'text-[#15803d]', dot: 'bg-[#16a34a]' }; // Green theme
+                case 'CANCELLED': return { bg: 'bg-error-container', text: 'text-on-error-container', dot: 'bg-error' }; // Red
+                default: return { bg: 'bg-surface-variant', text: 'text-on-surface', dot: 'bg-outline' };
+            }
+        }
+
+        function createBadge(status) {
+            const colors = getStatusColor(status);
+            return `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full ${colors.bg} ${colors.text} font-label-sm text-label-sm font-semibold whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full ${colors.dot}"></span>
+                    ${status.charAt(0) + status.slice(1).toLowerCase()}
+                </div>
+            `;
+        }
+
+        // --- Rendering ---
+        function renderTable() {
+            const tbody = document.getElementById('order-table-body');
+            tbody.innerHTML = '';
+
+            // Sort so active orders are mostly on top
+            const sortedOrders = [...mockOrders].sort((a, b) => {
+                const aIdx = WORKFLOW_STAGES.indexOf(a.status);
+                const bIdx = WORKFLOW_STAGES.indexOf(b.status);
+                if (a.status === 'DELIVERED') return 1;
+                if (b.status === 'DELIVERED') return -1;
+                return bIdx - aIdx; 
+            });
+
+            sortedOrders.forEach(order => {
+                const isSelected = order.id === selectedOrderId;
+                const tr = document.createElement('tr');
+                tr.className = `border-b border-[#F1F5F9] hover:bg-[#F8FAFC] transition-colors cursor-pointer ${isSelected ? 'bg-surface-container-low border-l-2 border-l-primary' : 'border-l-2 border-l-transparent'}`;
+                tr.onclick = () => selectOrder(order.id);
+                
+                tr.innerHTML = `
+                    <td class="px-sm py-4 font-medium text-primary">${order.id}</td>
+                    <td class="px-sm py-4 text-on-surface">${order.customer}</td>
+                    <td class="px-sm py-4 text-on-surface-variant truncate max-w-[200px]">${order.items}</td>
+                    <td class="px-sm py-4 font-medium text-on-surface">${order.amount}</td>
+                    <td class="px-sm py-4">${createBadge(order.status)}</td>
+                    <td class="px-sm py-4 text-on-surface-variant text-sm">${order.time}</td>
+                    <td class="px-sm py-4 text-right">
+                        <button class="text-on-surface-variant hover:text-primary transition-colors p-1" onclick="event.stopPropagation(); selectOrder('${order.id}')">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderWorkflowStepper(currentStatus) {
+            const stepperContainer = document.getElementById('workflow-stepper');
+            stepperContainer.innerHTML = '';
+            
+            const currentIndex = WORKFLOW_STAGES.indexOf(currentStatus);
+
+            WORKFLOW_STAGES.forEach((stage, index) => {
+                const isCompleted = index < currentIndex || currentStatus === 'DELIVERED';
+                const isActive = index === currentIndex && currentStatus !== 'DELIVERED';
+                
+                // Connection line
+                if (index > 0) {
+                    const lineClass = isCompleted || isActive ? 'bg-primary' : 'bg-outline-variant opacity-30';
+                    stepperContainer.innerHTML += `<div class="flex-1 h-0.5 mx-2 ${lineClass} transition-colors duration-500"></div>`;
+                }
+
+                // Node
+                let nodeContent = '';
+                let nodeClass = '';
+                let labelClass = '';
+
+                if (isCompleted && !isActive) {
+                    nodeClass = 'bg-primary border-primary text-white';
+                    labelClass = 'text-primary font-medium';
+                    nodeContent = `<span class="material-symbols-outlined text-[14px]" data-icon="check">check</span>`;
+                } else if (isActive) {
+                    nodeClass = 'bg-white border-2 border-primary ring-2 ring-primary-fixed';
+                    labelClass = 'text-primary font-bold';
+                    nodeContent = `<div class="w-2.5 h-2.5 bg-primary rounded-full"></div>`;
+                } else {
+                    nodeClass = 'bg-white border-2 border-outline-variant text-transparent';
+                    labelClass = 'text-on-surface-variant opacity-60';
+                    nodeContent = `<div class="w-2.5 h-2.5 bg-transparent rounded-full"></div>`;
+                }
+
+                stepperContainer.innerHTML += `
+                    <div class="flex flex-col items-center relative group min-w-[60px]">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 z-10 ${nodeClass}">
+                            ${nodeContent}
+                        </div>
+                        <span class="absolute top-10 font-label-sm text-[10px] uppercase tracking-wider whitespace-nowrap ${labelClass}">
+                            ${stage}
+                        </span>
+                    </div>
+                `;
+            });
+        }
+
+        function selectOrder(orderId) {
+            selectedOrderId = orderId;
+            renderTable(); // Update selection highlight
+            
+            const order = mockOrders.find(o => o.id === orderId);
+            if (!order) return;
+
+            // Populate Details
+            document.getElementById('detail-order-id').textContent = order.id;
+            document.getElementById('detail-customer-name').textContent = order.customer;
+            document.getElementById('detail-status-badge').innerHTML = createBadge(order.status);
+            
+            // Mock items split
+            const itemsList = document.getElementById('detail-items-list');
+            itemsList.innerHTML = order.items.split(', ').map(item => `
+                <li class="flex justify-between border-b border-[#F1F5F9] pb-2 last:border-0">
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('detail-notes').textContent = order.notes || 'No special instructions.';
+            
+            // Mock subtotal calculation
+            const totalFloat = parseFloat(order.amount.replace('$', ''));
+            const subtotal = totalFloat - 4.50;
+            document.getElementById('detail-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('detail-total').textContent = order.amount;
+
+            // Render Stepper
+            renderWorkflowStepper(order.status);
+
+            // Show Canvas
+            const canvas = document.getElementById('order-details-canvas');
+            canvas.classList.remove('hidden');
+            // Small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                canvas.classList.remove('opacity-0');
+                canvas.classList.add('grid');
+            }, 10);
+        }
+
+        function advanceOrderStatus() {
+            if (!selectedOrderId) return;
+            const orderIndex = mockOrders.findIndex(o => o.id === selectedOrderId);
+            if (orderIndex === -1) return;
+
+            const currentStatus = mockOrders[orderIndex].status;
+            const currentIndex = WORKFLOW_STAGES.indexOf(currentStatus);
+            
+            if (currentIndex < WORKFLOW_STAGES.length - 1) {
+                mockOrders[orderIndex].status = WORKFLOW_STAGES[currentIndex + 1];
+                selectOrder(selectedOrderId); // Re-render details
+                renderTable(); // Re-render table to update badge
+            }
+        }
+
+        // --- Polling Logic ---
+        function simulatePolling() {
+            const indicator = document.getElementById('sync-indicator');
+            const icon = indicator.querySelector('.material-symbols-outlined');
+            
+            setInterval(() => {
+                // Visual feedback of sync
+                indicator.classList.add('bg-primary-fixed', 'border-primary');
+                setTimeout(() => {
+                    indicator.classList.remove('bg-primary-fixed', 'border-primary');
+                }, 500);
+
+                // Randomly advance a random active order occasionally to mock live updates
+                if (Math.random() > 0.7) {
+                    const activeOrders = mockOrders.filter(o => o.status !== 'DELIVERED' && o.status !== 'CANCELLED');
+                    if (activeOrders.length > 0) {
+                        const randomOrder = activeOrders[Math.floor(Math.random() * activeOrders.length)];
+                        const currIdx = WORKFLOW_STAGES.indexOf(randomOrder.status);
+                        if (currIdx < WORKFLOW_STAGES.length - 1) {
+                            randomOrder.status = WORKFLOW_STAGES[currIdx + 1];
+                            renderTable();
+                            if (randomOrder.id === selectedOrderId) {
+                                selectOrder(selectedOrderId); // Update detail view if selected
+                            }
+                        }
+                    }
+                }
+            }, 2000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable();
+            // Automatically select first order for demonstration
+            if (mockOrders.length > 0) {
+                selectOrder(mockOrders[0].id);
+            }
+            simulatePolling();
+        });
+
+    </script>
+</body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Creation - OrderFlow Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "secondary": "#006591",
+                        "outline": "#737686",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#39b8fd",
+                        "surface": "#faf8ff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "primary": "#004ac6",
+                        "tertiary-container": "#bc4800",
+                        "secondary-fixed": "#c9e6ff",
+                        "surface-container-high": "#e7e7f3",
+                        "inverse-surface": "#2e3039",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-container-highest": "#e1e2ed",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#89ceff",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#004666",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-tint": "#0053db",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-primary-fixed": "#00174b",
+                        "surface-dim": "#d9d9e5",
+                        "on-primary-container": "#eeefff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-variant": "#e1e2ed",
+                        "on-surface": "#191b23",
+                        "tertiary": "#943700",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "surface-container-low": "#f3f3fe",
+                        "background": "#faf8ff",
+                        "on-background": "#191b23",
+                        "surface-container": "#ededf9",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#ffede6",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "floor": "#F8FAFC",
+                        "card-bg": "#FFFFFF",
+                        "border-subtle": "#E2E8F0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "stack-xs": "4px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "32px",
+                        "stack-xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    },
+                    "boxShadow": {
+                        "level-1": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+                        "level-2": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+                        "level-3": "0 20px 25px -5px rgb(0 0 0 / 0.1)"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Input Styles */
+        .form-input {
+            border-radius: 12px;
+            border-color: #E2E8F0;
+            background-color: #ffffff;
+            transition: all 0.2s ease-in-out;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-floor text-on-surface min-h-screen flex flex-col font-sans antialiased">
+<!-- Top Navigation (Shell suppressed as this is a transactional form) -->
+<!-- Main Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto">
+<!-- Center Container -->
+<div class="w-full max-w-lg">
+<!-- Inventory Warning Banner -->
+<div class="mb-stack-md bg-tertiary-fixed text-on-tertiary-fixed rounded-xl p-stack-sm flex items-center gap-stack-sm shadow-sm opacity-90">
+<span class="material-symbols-outlined text-tertiary" data-icon="warning">warning</span>
+<p class="font-body-sm text-body-sm flex-1">
+<strong>Inventory Warning:</strong> Artisanal Sourdough is running low (only 3 left in stock).
+                </p>
+<button class="text-tertiary hover:text-on-tertiary-fixed transition-colors" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+</button>
+</div>
+<!-- Form Card -->
+<div class="bg-card-bg rounded-xl shadow-level-1 p-stack-lg border border-border-subtle">
+<!-- Card Header -->
+<div class="mb-stack-lg border-b border-border-subtle pb-stack-sm flex items-center gap-stack-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined fill" data-icon="add_shopping_cart">add_shopping_cart</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Create New Order</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enter details to initiate fulfillment.</p>
+</div>
+</div>
+<!-- Form Body -->
+<form action="#" class="space-y-stack-md" method="POST">
+<!-- Customer Name -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-sm text-label-sm text-on-surface" for="customerName">Customer Name</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant" data-icon="person">person</span>
+</div>
+<input class="form-input block w-full pl-10 pr-3 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant border border-border-subtle rounded-xl focus:ring-primary-container focus:border-primary-container" id="customerName" name="customerName" placeholder="e.g. Acme Corp" type="text"/>
+</div>
+</div>
+<!-- Food Item Dropdown -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-sm text-label-sm text-on-surface" for="foodItem">Item</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant" data-icon="restaurant_menu">restaurant_menu</span>
+</div>
+<select class="form-input block w-full pl-10 pr-10 py-2 font-body-sm text-body-sm text-on-surface border border-border-subtle rounded-xl focus:ring-primary-container focus:border-primary-container appearance-none bg-white" id="foodItem" name="foodItem">
+<option disabled="" selected="" value="">Select an item...</option>
+<option value="sourdough">Artisanal Sourdough</option>
+<option value="croissant">Butter Croissant</option>
+<option value="baguette">French Baguette</option>
+<option value="focaccia">Rosemary Focaccia</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Quantity Stepper -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-sm text-label-sm text-on-surface" for="quantity">Quantity</label>
+<div class="flex items-center w-full md:w-1/2">
+<button aria-label="Decrease quantity" class="w-10 h-10 flex items-center justify-center border border-border-subtle bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors rounded-l-xl focus:outline-none focus:ring-2 focus:ring-primary-container z-10" onclick="document.getElementById('quantity').stepDown()" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+<input class="w-full text-center py-2 font-body-md text-body-md text-on-surface border-y border-x-0 border-border-subtle bg-white focus:ring-0 focus:outline-none m-0 appearance-none" id="quantity" max="99" min="1" name="quantity" type="number" value="1"/>
+<button aria-label="Increase quantity" class="w-10 h-10 flex items-center justify-center border border-border-subtle bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors rounded-r-xl focus:outline-none focus:ring-2 focus:ring-primary-container z-10" onclick="document.getElementById('quantity').stepUp()" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Special Instructions -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-sm text-label-sm text-on-surface" for="instructions">Special Instructions <span class="text-outline font-normal">(Optional)</span></label>
+<textarea class="form-input block w-full p-3 font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant border border-border-subtle rounded-xl focus:ring-primary-container focus:border-primary-container resize-none" id="instructions" name="instructions" placeholder="Add any specific requests here..." rows="3"></textarea>
+</div>
+<!-- Action Buttons -->
+<div class="pt-stack-md flex items-center justify-end gap-stack-sm border-t border-border-subtle mt-stack-md">
+<button class="px-6 py-2 h-10 rounded-xl border border-border-subtle bg-white text-[#0F172A] font-label-md text-label-md hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-outline-variant transition-colors" type="button">
+                            Cancel
+                        </button>
+<button class="px-6 py-2 h-10 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all active:scale-95" type="submit">
+                            Place Order
+                        </button>
+</div>
+</form>
+</div>
+<!-- Optional Subtext -->
+<p class="text-center mt-stack-sm font-body-sm text-body-sm text-outline">
+                Need help? <a class="text-primary hover:underline" href="#">View ordering guidelines</a>
+</p>
+</div>
+</main>
+<!-- Suppressed Footer (Transactional Page) -->
+</body></html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrderFlow Pro | Executive Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+        }
+        .glass-effect {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .bento-item-large {
+            grid-column: span 2;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-primary-fixed-variant": "#3c475a",
+                      "tertiary-container": "#3c2300",
+                      "primary-fixed-dim": "#bcc7de",
+                      "inverse-surface": "#213145",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-container": "#00714d",
+                      "on-tertiary-container": "#c88000",
+                      "on-primary-container": "#8590a6",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-secondary-fixed": "#002113",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-fixed": "#111c2d",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "primary": "#091426",
+                      "surface-tint": "#545f73",
+                      "on-surface-variant": "#45474c",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#bcc7de",
+                      "secondary-container": "#6cf8bb",
+                      "outline": "#75777d",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#201100",
+                      "secondary": "#006c49",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-tertiary": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "secondary-fixed-dim": "#4edea3",
+                      "primary-container": "#1e293b",
+                      "background": "#f8f9ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "surface-container": "#e5eeff",
+                      "primary-fixed": "#d8e3fb",
+                      "on-secondary-fixed-variant": "#005236",
+                      "outline-variant": "#c5c6cd",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary": "#ffffff",
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "md": "24px",
+                      "max-width": "1280px",
+                      "lg": "40px",
+                      "xl": "64px",
+                      "sm": "16px",
+                      "gutter": "24px",
+                      "margin": "32px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-bright text-on-surface">
+<!-- Top Navigation Anchor -->
+<nav class="sticky top-0 w-full z-50 bg-surface-container-lowest flex justify-between items-center px-margin h-16 border-b border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="font-headline-md text-headline-md text-primary">OrderFlow Pro</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-colors">help</button>
+<button class="material-symbols-outlined text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVlBmRNvx_VUSlkYe_r7y5KqD6xuRLDzkZDMWdHkGgvCnL5z3ZkbuKhoNxTkWYR53x8RWwCxeoBQ21dy2mduH92ZdH5hxs2QtTHUejM42sltaehRntkvqG4oKPgkAlKU6Ev2J3H2JOQLL9jF5Pvl1yrDQyBcoAKIaWUTozBB2wzRXX64Jl2cVs06JDBaN3JUi1fHbKCh1odm8KtRZ6tHRVcRX1kiGPu0JABrb8EPmtmo7RXnZTFyMbm40vFyq8rgjGKwM-n_OxYcA"/>
+</div>
+</div>
+</nav>
+<main class="min-h-[calc(100vh-64px-64px)] p-4 md:p-margin pb-24">
+<!-- Header Section -->
+<header class="mb-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-1">Executive Insights</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time performance summary for System Operator</p>
+</header>
+<!-- KPI Bento Grid -->
+<div class="bento-grid mb-lg">
+<!-- Revenue Card -->
+<div class="bento-item-large bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Revenue</p>
+<h2 class="font-headline-xl text-headline-xl text-primary mt-1">$142,850</h2>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-label-sm text-label-sm flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span>
+                        +12.5%
+                    </span>
+</div>
+<div class="chart-container flex items-end justify-between gap-1 mt-4">
+<!-- Simple Bar Chart Simulation -->
+<div class="w-full bg-primary h-[40%] rounded-t-sm opacity-20"></div>
+<div class="w-full bg-primary h-[60%] rounded-t-sm opacity-40"></div>
+<div class="w-full bg-primary h-[55%] rounded-t-sm opacity-30"></div>
+<div class="w-full bg-primary h-[85%] rounded-t-sm opacity-60"></div>
+<div class="w-full bg-primary h-[70%] rounded-t-sm opacity-50"></div>
+<div class="w-full bg-primary h-[95%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mon</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Today</span>
+</div>
+</div>
+<!-- Orders Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary mb-2">shopping_cart</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Orders</p>
+<h3 class="font-headline-md text-headline-md text-primary">1,284</h3>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<p class="font-label-sm text-label-sm text-secondary">89% completion</p>
+</div>
+</div>
+<!-- Delivery Efficiency -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim mb-2">moped</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Avg. Time</p>
+<h3 class="font-headline-md text-headline-md text-primary">24m</h3>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant">-2m from avg</p>
+</div>
+</div>
+<!-- Active Kitchens -->
+<div class="bento-item-large relative overflow-hidden bg-primary-container text-on-primary border border-outline rounded-xl p-md">
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-on-primary-container uppercase">System Health</p>
+<h3 class="font-headline-md text-headline-md text-white mt-1">Operational</h3>
+</div>
+<div class="w-3 h-3 rounded-full bg-secondary-fixed-dim shadow-[0_0_12px_#6ffbbe]"></div>
+</div>
+<div class="mt-6 flex gap-4 overflow-x-auto no-scrollbar relative z-10">
+<div class="flex-shrink-0 bg-white/10 px-3 py-2 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-primary-container">Kitchens</p>
+<p class="font-body-md text-body-md text-white">42/45</p>
+</div>
+<div class="flex-shrink-0 bg-white/10 px-3 py-2 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-primary-container">Couriers</p>
+<p class="font-body-md text-body-md text-white">128</p>
+</div>
+<div class="flex-shrink-0 bg-white/10 px-3 py-2 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-primary-container">Uptime</p>
+<p class="font-body-md text-body-md text-white">99.9%</p>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 opacity-10 scale-150 translate-x-1/4 translate-y-1/4">
+<span class="material-symbols-outlined text-[120px]">monitor_heart</span>
+</div>
+</div>
+</div>
+<!-- Recent Alerts / Section Title -->
+<section>
+<div class="flex justify-between items-center mb-sm">
+<h2 class="font-headline-md text-headline-md text-primary">Critical Alerts</h2>
+<button class="font-label-md text-label-md text-secondary">View All</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-start gap-sm p-sm bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="w-10 h-10 rounded bg-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between">
+<p class="font-label-md text-label-md text-primary">Kitchen Delay: Downtown #04</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Preparation time exceeded by 15 minutes for 8 active orders.</p>
+</div>
+</div>
+<div class="flex items-start gap-sm p-sm bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">info</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between">
+<p class="font-label-md text-label-md text-primary">Courier Shortage: North Sector</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">15m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">High demand detected. Surge pricing suggested to increase courier availability.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant md:hidden z-50">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-[10px]">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-[10px]">Orders</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-sm text-[10px]">Kitchen</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span class="font-label-sm text-[10px]">Status</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-[10px]">Alerts</span>
+</button>
+</div>
+</nav>
+<!-- Footer for Mobile/Web (Legal and Status) -->
+<footer class="w-full py-8 bg-surface-container-lowest border-t border-outline-variant mt-auto pb-24">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin max-w-max-width mx-auto gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 OrderFlow Pro. All rights reserved.</p>
+<div class="flex gap-md">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">System Status</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Interaction: Toggle active state of bottom nav
+        const navButtons = document.querySelectorAll('nav.fixed button');
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                navButtons.forEach(b => {
+                    b.classList.remove('text-primary', 'font-bold');
+                    b.classList.add('text-on-surface-variant');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                btn.classList.add('text-primary', 'font-bold');
+                btn.classList.remove('text-on-surface-variant');
+                const icon = btn.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+
+        // Simple Animation logic for KPIs
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-container div');
+            bars.forEach((bar, index) => {
+                const height = bar.style.height;
+                bar.style.height = '0';
+                setTimeout(() => {
+                    bar.style.transition = 'height 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                    bar.style.height = height;
+                }, 100 * index);
+            });
+        });
+    </script>
+</body></html>

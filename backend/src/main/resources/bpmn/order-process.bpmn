@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" 
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" 
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" 
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI" 
+                  xmlns:camunda="http://camunda.org/schema/1.0/bpmn" 
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_1" 
+                  targetNamespace="http://bpmn.io/schema/bpmn" 
+                  exporter="Camunda Modeler" 
+                  exporterVersion="5.0.0">
+
+  <!-- ============================================================ -->
+  <!-- MESSAGE DEFINITIONS                                          -->
+  <!-- These messages are correlated by backend services when the    -->
+  <!-- kitchen marks food ready or delivery is confirmed.            -->
+  <!-- ============================================================ -->
+  <bpmn:message id="Message_FoodReady" name="Message_FoodReady" />
+  <bpmn:message id="Message_OrderDelivered" name="Message_OrderDelivered" />
+
+  <bpmn:process id="orderProcess" name="Order Processing Workflow" isExecutable="true" camunda:historyTimeToLive="180">
+
+    <!-- ============================================================ -->
+    <!-- START EVENT: Order Placed (triggered by ActiveMQ consumer)   -->
+    <!-- ============================================================ -->
+    <bpmn:startEvent id="StartEvent_OrderPlaced" name="Order Placed">
+      <bpmn:outgoing>Flow_ToPayment</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <!-- ============================================================ -->
+    <!-- SERVICE TASK 1: Payment Processing                           -->
+    <!-- Delegate: PaymentDelegate (processes payment via PaymentService) -->
+    <!-- Sets process variable: paymentStatus = SUCCESS | FAILED      -->
+    <!-- ============================================================ -->
+    <bpmn:serviceTask id="ServiceTask_Payment" name="Process Payment" camunda:delegateExpression="${paymentDelegate}">
+      <bpmn:incoming>Flow_ToPayment</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToPaymentGateway</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- ============================================================ -->
+    <!-- EXCLUSIVE GATEWAY: Payment Decision                          -->
+    <!-- Routes based on paymentStatus process variable               -->
+    <!-- SUCCESS → Kitchen Preparation                                -->
+    <!-- FAILED  → Order Cancellation                                 -->
+    <!-- ============================================================ -->
+    <bpmn:exclusiveGateway id="Gateway_PaymentDecision" name="Payment Successful?">
+      <bpmn:incoming>Flow_ToPaymentGateway</bpmn:incoming>
+      <bpmn:outgoing>Flow_PaymentSuccess</bpmn:outgoing>
+      <bpmn:outgoing>Flow_PaymentFailed</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <!-- ============================================================ -->
+    <!-- SERVICE TASK 2: Kitchen Preparation                          -->
+    <!-- Delegate: KitchenDelegate (creates kitchen ticket)           -->
+    <!-- Sets process variable: kitchenStatus = RECEIVED              -->
+    <!-- ============================================================ -->
+    <bpmn:serviceTask id="ServiceTask_Kitchen" name="Kitchen Preparation" camunda:delegateExpression="${kitchenDelegate}">
+      <bpmn:incoming>Flow_PaymentSuccess</bpmn:incoming>
+      <bpmn:outgoing>Flow_KitchenToWait</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- ============================================================ -->
+    <!-- RECEIVE TASK: Wait for Food Ready                            -->
+    <!-- Pauses workflow until kitchen marks food as READY.            -->
+    <!-- Resumed by correlating Message_FoodReady via RuntimeService. -->
+    <!-- ============================================================ -->
+    <bpmn:receiveTask id="ReceiveTask_WaitFoodReady" name="Wait for Food Ready" messageRef="Message_FoodReady">
+      <bpmn:incoming>Flow_KitchenToWait</bpmn:incoming>
+      <bpmn:outgoing>Flow_WaitToDelivery</bpmn:outgoing>
+    </bpmn:receiveTask>
+
+    <!-- ============================================================ -->
+    <!-- SERVICE TASK 3: Delivery Processing                          -->
+    <!-- Delegate: DeliveryDelegate (assigns driver, dispatches)      -->
+    <!-- Sets process variable: deliveryStatus = DRIVER_ASSIGNED      -->
+    <!-- ============================================================ -->
+    <bpmn:serviceTask id="ServiceTask_Delivery" name="Dispatch Delivery" camunda:delegateExpression="${deliveryDelegate}">
+      <bpmn:incoming>Flow_WaitToDelivery</bpmn:incoming>
+      <bpmn:outgoing>Flow_DeliveryToWait</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- ============================================================ -->
+    <!-- RECEIVE TASK: Wait for Delivery Confirmation                 -->
+    <!-- Pauses workflow until delivery rider confirms delivery.       -->
+    <!-- Resumed by correlating Message_OrderDelivered via            -->
+    <!-- RuntimeService.                                              -->
+    <!-- ============================================================ -->
+    <bpmn:receiveTask id="ReceiveTask_WaitDelivered" name="Wait for Delivery" messageRef="Message_OrderDelivered">
+      <bpmn:incoming>Flow_DeliveryToWait</bpmn:incoming>
+      <bpmn:outgoing>Flow_WaitToComplete</bpmn:outgoing>
+    </bpmn:receiveTask>
+
+    <!-- ============================================================ -->
+    <!-- SERVICE TASK 4: Order Completion                             -->
+    <!-- Delegate: OrderCompletionDelegate (marks workflow complete)   -->
+    <!-- Sets: orderStatus = DELIVERED, workflowStatus = COMPLETED    -->
+    <!-- ============================================================ -->
+    <bpmn:serviceTask id="ServiceTask_OrderComplete" name="Complete Order" camunda:delegateExpression="${orderCompletionDelegate}">
+      <bpmn:incoming>Flow_WaitToComplete</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToEndSuccess</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- ============================================================ -->
+    <!-- SERVICE TASK 5: Order Cancellation (failure path)            -->
+    <!-- Delegate: OrderCancellationDelegate (cancels order)          -->
+    <!-- Sets: orderStatus = CANCELLED, workflowStatus = FAILED       -->
+    <!-- ============================================================ -->
+    <bpmn:serviceTask id="ServiceTask_OrderCancelled" name="Cancel Order" camunda:delegateExpression="${orderCancellationDelegate}">
+      <bpmn:incoming>Flow_PaymentFailed</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToEndFailed</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- ============================================================ -->
+    <!-- END EVENTS                                                   -->
+    <!-- ============================================================ -->
+    <bpmn:endEvent id="EndEvent_OrderDelivered" name="Order Delivered">
+      <bpmn:incoming>Flow_ToEndSuccess</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="EndEvent_OrderFailed" name="Order Failed">
+      <bpmn:incoming>Flow_ToEndFailed</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- ============================================================ -->
+    <!-- SEQUENCE FLOWS                                               -->
+    <!-- ============================================================ -->
+    <bpmn:sequenceFlow id="Flow_ToPayment" sourceRef="StartEvent_OrderPlaced" targetRef="ServiceTask_Payment" />
+    <bpmn:sequenceFlow id="Flow_ToPaymentGateway" sourceRef="ServiceTask_Payment" targetRef="Gateway_PaymentDecision" />
+
+    <!-- SUCCESS path: paymentStatus == SUCCESS -->
+    <bpmn:sequenceFlow id="Flow_PaymentSuccess" name="Payment Success" sourceRef="Gateway_PaymentDecision" targetRef="ServiceTask_Kitchen">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentStatus == 'SUCCESS'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+
+    <!-- FAILED path: paymentStatus != SUCCESS (default) -->
+    <bpmn:sequenceFlow id="Flow_PaymentFailed" name="Payment Failed" sourceRef="Gateway_PaymentDecision" targetRef="ServiceTask_OrderCancelled">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentStatus != 'SUCCESS'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+
+    <bpmn:sequenceFlow id="Flow_KitchenToWait" sourceRef="ServiceTask_Kitchen" targetRef="ReceiveTask_WaitFoodReady" />
+    <bpmn:sequenceFlow id="Flow_WaitToDelivery" sourceRef="ReceiveTask_WaitFoodReady" targetRef="ServiceTask_Delivery" />
+    <bpmn:sequenceFlow id="Flow_DeliveryToWait" sourceRef="ServiceTask_Delivery" targetRef="ReceiveTask_WaitDelivered" />
+    <bpmn:sequenceFlow id="Flow_WaitToComplete" sourceRef="ReceiveTask_WaitDelivered" targetRef="ServiceTask_OrderComplete" />
+    <bpmn:sequenceFlow id="Flow_ToEndSuccess" sourceRef="ServiceTask_OrderComplete" targetRef="EndEvent_OrderDelivered" />
+    <bpmn:sequenceFlow id="Flow_ToEndFailed" sourceRef="ServiceTask_OrderCancelled" targetRef="EndEvent_OrderFailed" />
+
+  </bpmn:process>
+
+  <!-- ============================================================ -->
+  <!-- BPMN DIAGRAM (Visual Layout)                                  -->
+  <!-- ============================================================ -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="orderProcess">
+
+      <!-- Start Event -->
+      <bpmndi:BPMNShape id="Shape_StartEvent" bpmnElement="StartEvent_OrderPlaced">
+        <dc:Bounds x="160" y="200" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="148" y="243" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- Payment Service Task -->
+      <bpmndi:BPMNShape id="Shape_Payment" bpmnElement="ServiceTask_Payment">
+        <dc:Bounds x="260" y="178" width="100" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- Payment Gateway -->
+      <bpmndi:BPMNShape id="Shape_Gateway" bpmnElement="Gateway_PaymentDecision" isMarkerVisible="true">
+        <dc:Bounds x="425" y="193" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="406" y="163" width="88" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- Kitchen Service Task -->
+      <bpmndi:BPMNShape id="Shape_Kitchen" bpmnElement="ServiceTask_Kitchen">
+        <dc:Bounds x="540" y="178" width="100" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- Wait Food Ready Receive Task -->
+      <bpmndi:BPMNShape id="Shape_WaitFoodReady" bpmnElement="ReceiveTask_WaitFoodReady">
+        <dc:Bounds x="700" y="178" width="100" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- Delivery Service Task -->
+      <bpmndi:BPMNShape id="Shape_Delivery" bpmnElement="ServiceTask_Delivery">
+        <dc:Bounds x="860" y="178" width="100" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- Wait Delivered Receive Task -->
+      <bpmndi:BPMNShape id="Shape_WaitDelivered" bpmnElement="ReceiveTask_WaitDelivered">
+        <dc:Bounds x="1020" y="178" width="100" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- Order Complete Service Task -->
+      <bpmndi:BPMNShape id="Shape_OrderComplete" bpmnElement="ServiceTask_OrderComplete">
+        <dc:Bounds x="1180" y="178" width="100" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- Order Cancelled Service Task -->
+      <bpmndi:BPMNShape id="Shape_OrderCancelled" bpmnElement="ServiceTask_OrderCancelled">
+        <dc:Bounds x="540" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- End Event: Success -->
+      <bpmndi:BPMNShape id="Shape_EndSuccess" bpmnElement="EndEvent_OrderDelivered">
+        <dc:Bounds x="1342" y="200" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1322" y="243" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- End Event: Failed -->
+      <bpmndi:BPMNShape id="Shape_EndFailed" bpmnElement="EndEvent_OrderFailed">
+        <dc:Bounds x="712" y="362" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="700" y="405" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- Flow: Start → Payment -->
+      <bpmndi:BPMNEdge id="Edge_Flow_ToPayment" bpmnElement="Flow_ToPayment">
+        <di:waypoint x="196" y="218" />
+        <di:waypoint x="260" y="218" />
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: Payment → Gateway -->
+      <bpmndi:BPMNEdge id="Edge_Flow_ToGateway" bpmnElement="Flow_ToPaymentGateway">
+        <di:waypoint x="360" y="218" />
+        <di:waypoint x="425" y="218" />
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: Gateway → Kitchen (success) -->
+      <bpmndi:BPMNEdge id="Edge_Flow_Success" bpmnElement="Flow_PaymentSuccess">
+        <di:waypoint x="475" y="218" />
+        <di:waypoint x="540" y="218" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="475" y="200" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: Gateway → Cancelled (failed) -->
+      <bpmndi:BPMNEdge id="Edge_Flow_Failed" bpmnElement="Flow_PaymentFailed">
+        <di:waypoint x="450" y="243" />
+        <di:waypoint x="450" y="380" />
+        <di:waypoint x="540" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="455" y="320" width="75" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: Kitchen → WaitFoodReady -->
+      <bpmndi:BPMNEdge id="Edge_Flow_KitchenToWait" bpmnElement="Flow_KitchenToWait">
+        <di:waypoint x="640" y="218" />
+        <di:waypoint x="700" y="218" />
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: WaitFoodReady → Delivery -->
+      <bpmndi:BPMNEdge id="Edge_Flow_WaitToDelivery" bpmnElement="Flow_WaitToDelivery">
+        <di:waypoint x="800" y="218" />
+        <di:waypoint x="860" y="218" />
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: Delivery → WaitDelivered -->
+      <bpmndi:BPMNEdge id="Edge_Flow_DeliveryToWait" bpmnElement="Flow_DeliveryToWait">
+        <di:waypoint x="960" y="218" />
+        <di:waypoint x="1020" y="218" />
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: WaitDelivered → OrderComplete -->
+      <bpmndi:BPMNEdge id="Edge_Flow_WaitToComplete" bpmnElement="Flow_WaitToComplete">
+        <di:waypoint x="1120" y="218" />
+        <di:waypoint x="1180" y="218" />
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: OrderComplete → End Success -->
+      <bpmndi:BPMNEdge id="Edge_Flow_ToEndSuccess" bpmnElement="Flow_ToEndSuccess">
+        <di:waypoint x="1280" y="218" />
+        <di:waypoint x="1342" y="218" />
+      </bpmndi:BPMNEdge>
+
+      <!-- Flow: Cancelled → End Failed -->
+      <bpmndi:BPMNEdge id="Edge_Flow_ToEndFailed" bpmnElement="Flow_ToEndFailed">
+        <di:waypoint x="640" y="380" />
+        <di:waypoint x="712" y="380" />
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

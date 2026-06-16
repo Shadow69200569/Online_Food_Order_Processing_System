@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrderFlow Pro | Kitchen Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .swipe-container {
+            touch-action: pan-y;
+        }
+        .order-card-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "tertiary-container": "#3c2300",
+                        "primary-fixed-dim": "#bcc7de",
+                        "inverse-surface": "#213145",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-container": "#00714d",
+                        "on-tertiary-container": "#c88000",
+                        "on-primary-container": "#8590a6",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-secondary-fixed": "#002113",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed": "#111c2d",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "primary": "#091426",
+                        "surface-tint": "#545f73",
+                        "on-surface-variant": "#45474c",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "secondary": "#006c49",
+                        "secondary-container": "#6cf8bb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "md": "24px",
+                        "max-width": "1280px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "margin": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest flex justify-between items-center px-4 h-16 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]">restaurant</span>
+<h1 class="font-headline-md text-headline-md text-primary">Kitchen</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80" data-icon="help">help</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzhTKHPuxcyb-rQxZwR3Lfrs1ui2mkIoXEfqLc0xBKx0eBC0PyAGSvoPia2BBWQZSSc8Uza-Nx-5YzMRJ2PkIlzxLCuND5WFpdp7n37H6vyXQrsxliQyX5gbwFry9cjHw-JtoakzvOqReqaZNHGeFeSTKPHUyUECy-O1uDOot-QWYvzfXRa_3OLpFpAChbjH7f8elIK9kTiP95i3k4vaXf3Qt69Uq2kqQkLGAGALZDaPKmlW2tBIQ3B9tv0j61ce2hyLpxxCHPPkw"/>
+</div>
+</div>
+</header>
+<main class="min-h-[calc(100vh-128px)] pb-24">
+<!-- Status Bar -->
+<div class="bg-surface-container px-4 py-3 flex items-center justify-between">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary text-on-primary rounded-full font-label-sm text-label-sm">Active: 12</span>
+<span class="px-3 py-1 bg-surface-container-highest text-primary rounded-full font-label-sm text-label-sm">Pending: 4</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-label-sm" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm">Avg: 14m</span>
+</div>
+</div>
+<!-- Order List -->
+<section class="p-4 flex flex-col gap-4">
+<!-- Urgent Order Card -->
+<div class="bg-surface-container-lowest border-2 border-error rounded-xl overflow-hidden shadow-sm transition-transform active:scale-[0.98] swipe-container" id="order-102">
+<div class="bg-error-container px-4 py-2 flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-error-container">ORDER #102 - URGENT</span>
+<span class="font-label-sm text-label-sm text-on-error-container">08:12 REMAINING</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-on-surface">Double Truffle Burger (2)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Extra pickles, No onions</p>
+</div>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex flex-col gap-1 border-t border-outline-variant pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Garlic Fries x2</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="font-body-md text-body-md text-on-surface">Vanilla Milkshake x1</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mt-2">
+<button class="bg-surface-container-low border border-outline-variant text-primary font-label-md text-label-md py-3 rounded-lg active:bg-surface-container transition-colors uppercase tracking-wider">Report Delay</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg active:opacity-90 transition-opacity flex items-center justify-center gap-2 uppercase tracking-wider" onclick="markReady('order-102')">
+<span class="material-symbols-outlined" data-icon="check">check</span> Ready
+                        </button>
+</div>
+</div>
+</div>
+<!-- Standard Order Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm transition-transform active:scale-[0.98] swipe-container" id="order-103">
+<div class="bg-surface-container px-4 py-2 flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">ORDER #103</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12:45 REMAINING</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-on-surface">Margherita Pizza Large</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Thin crust, well done</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 border-t border-outline-variant pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="font-body-md text-body-md text-on-surface">Coke 500ml x2</span>
+</div>
+</div>
+<div class="grid grid-cols-1 mt-2">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg active:opacity-90 transition-opacity flex items-center justify-center gap-2 uppercase tracking-wider" onclick="markReady('order-103')">
+<span class="material-symbols-outlined" data-icon="check">check</span> Mark as Ready
+                        </button>
+</div>
+</div>
+</div>
+<!-- Another Order Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm transition-transform active:scale-[0.98] swipe-container" id="order-104">
+<div class="bg-surface-container px-4 py-2 flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">ORDER #104</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">15:10 REMAINING</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-on-surface">Chicken Caesar Salad (3)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dressing on the side</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 border-t border-outline-variant pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="font-body-md text-body-md text-on-surface">Garlic Bread Basket x1</span>
+</div>
+</div>
+<div class="grid grid-cols-1 mt-2">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg active:opacity-90 transition-opacity flex items-center justify-center gap-2 uppercase tracking-wider" onclick="markReady('order-104')">
+<span class="material-symbols-outlined" data-icon="check">check</span> Mark as Ready
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container-lowest h-16 flex items-center justify-around z-50 border-t border-outline-variant">
+<div class="flex flex-col items-center text-on-surface-variant active:opacity-80">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant active:opacity-80">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</div>
+<div class="flex flex-col items-center text-primary font-bold active:opacity-80">
+<span class="material-symbols-outlined" data-icon="restaurant" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="font-label-sm text-label-sm">Kitchen</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant active:opacity-80">
+<span class="material-symbols-outlined" data-icon="monitor_heart">monitor_heart</span>
+<span class="font-label-sm text-label-sm">Monitor</span>
+</div>
+<div class="relative flex flex-col items-center text-on-surface-variant active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-1 w-2 h-2 bg-error rounded-full"></span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</div>
+</nav>
+<script>
+        function markReady(id) {
+            const card = document.getElementById(id);
+            if (card) {
+                card.classList.add('translate-x-[150%]', 'opacity-0');
+                card.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                setTimeout(() => {
+                    card.style.display = 'none';
+                    // Update active count logic would go here
+                }, 400);
+            }
+        }
+
+        // Simple swipe detection for card feedback
+        document.querySelectorAll('.swipe-container').forEach(card => {
+            let startX;
+            card.addEventListener('touchstart', e => {
+                startX = e.touches[0].clientX;
+            });
+            card.addEventListener('touchmove', e => {
+                let moveX = e.touches[0].clientX - startX;
+                if (moveX > 50) {
+                    card.style.transform = `translateX(${moveX}px)`;
+                    card.style.opacity = 1 - (moveX / 300);
+                }
+            });
+            card.addEventListener('touchend', e => {
+                let moveX = e.changedTouches[0].clientX - startX;
+                if (moveX > 150) {
+                    markReady(card.id);
+                } else {
+                    card.style.transform = 'translateX(0)';
+                    card.style.opacity = '1';
+                    card.style.transition = 'all 0.2s ease-out';
+                }
+            });
+        });
+    </script>
+</body></html>

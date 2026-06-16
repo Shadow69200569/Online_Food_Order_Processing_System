@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrderFlow Pro | Kitchen Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "tertiary-container": "#3c2300",
+                    "primary-fixed-dim": "#bcc7de",
+                    "inverse-surface": "#213145",
+                    "on-surface": "#0b1c30",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#c88000",
+                    "on-primary-container": "#8590a6",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-secondary-fixed": "#002113",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-fixed": "#111c2d",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-bright": "#f8f9ff",
+                    "surface": "#f8f9ff",
+                    "primary": "#091426",
+                    "surface-tint": "#545f73",
+                    "on-surface-variant": "#45474c",
+                    "surface-dim": "#cbdbf5",
+                    "outline": "#75777d",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#201100",
+                    "secondary": "#006c49",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-container": "#1e293b",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-container": "#e5eeff",
+                    "primary-fixed": "#d8e3fb",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline-variant": "#c5c6cd",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bcc7de",
+                    "secondary-container": "#6cf8bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "md": "24px",
+                    "max-width": "1280px",
+                    "lg": "40px",
+                    "xl": "64px",
+                    "sm": "16px",
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .kanban-column { min-height: calc(100vh - 180px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-surface-container-highest">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full bg-surface-container-lowest z-50 border-b border-outline-variant flex justify-between items-center px-margin h-16">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md text-primary">OrderFlow Pro</span>
+<div class="hidden md:flex gap-sm ml-lg">
+<nav class="flex items-center gap-sm">
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary py-5" href="#">Kitchen</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-4 py-2 rounded-lg" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-4 py-2 rounded-lg" href="#">Inventory</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="flex items-center gap-xs ml-2 pl-4 border-l border-outline-variant">
+<img alt="System Operator" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a modern culinary professional in a clean white chef's uniform, set against a blurred high-end industrial kitchen background. The lighting is crisp and cool, reflecting a sterile and efficient professional environment. The image is captured in a minimalist, high-key style that matches a premium enterprise SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcnRnDLh04KHSD3vlo-p635yfKGpN1iLHwLgN_WRp7OerY53OuhkY8ktsgWg0eTqBZMRbOxFUwBHn0x-UYbS3en2OAkyZ1aZFVK6V7ZNLn_YQzNrvIN6RAquhBnLZBY4l5-SwEeGWWoHJbeS-6n80fYjMKf_5_KbhOyFk7mjedGnH0OLva1dY5u1sR2uzCHLMXOj_UrGn6Mo5xsfKCOpqXIBoY17sw5GKaqGXpwy6EzK4LapKiwpN-Ni4pmc4xLeGC9C1rD4RFluw"/>
+<div class="hidden sm:block">
+<p class="font-label-sm text-label-sm text-primary">Admin Terminal</p>
+<p class="text-[10px] text-on-surface-variant">System Operator</p>
+</div>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low border-r border-outline-variant flex flex-col pt-20 pb-4 px-4 z-40 hidden lg:flex">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-label-md text-label-md">Kitchen</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="moped">moped</span>
+<span class="font-label-md text-label-md">Delivery</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="monitor_heart">monitor_heart</span>
+<span class="font-label-md text-label-md">Monitoring</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<div class="bg-primary p-4 rounded-lg flex items-center justify-between text-white shadow-sm overflow-hidden relative">
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm opacity-80">Kitchen Load</p>
+<p class="font-headline-md text-headline-md">High (82%)</p>
+</div>
+<span class="material-symbols-outlined text-4xl opacity-20 absolute -right-2 -bottom-2" data-icon="speed">speed</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-margin">
+<div class="max-w-max-width mx-auto">
+<header class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-1">Kitchen Service Terminal</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time order synchronization for microservices node: KITCHEN_EU_01</p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-secondary-container text-on-secondary-container rounded-full font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                            Live System Connected
+                        </div>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors rounded-lg font-label-md text-label-md">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+</div>
+</header>
+<!-- Kanban Board Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- New Orders Column -->
+<section class="kanban-column flex flex-col gap-sm">
+<div class="flex items-center justify-between px-2 mb-2">
+<h2 class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                                New Orders (4)
+                            </h2>
+</div>
+<div class="space-y-sm">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-md text-label-md text-primary">#ORD-8821</span>
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-sm text-label-sm">02:45</span>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex justify-between">
+<span class="font-body-md text-body-md">2x Wagyu Burger</span>
+<span class="text-on-surface-variant font-label-sm">No Pickles</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-md text-body-md">1x Truffle Fries</span>
+<span class="text-on-surface-variant font-label-sm">Extra Salt</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+                                    Start Prep
+                                </button>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-md text-label-md text-primary">#ORD-8825</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-sm text-label-sm">00:30</span>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex justify-between">
+<span class="font-body-md text-body-md">1x Salmon Tartare</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-md text-body-md">1x Lobster Bisque</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+                                    Start Prep
+                                </button>
+</div>
+</div>
+</section>
+<!-- In Preparation Column -->
+<section class="kanban-column flex flex-col gap-sm">
+<div class="flex items-center justify-between px-2 mb-2">
+<h2 class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                                In Preparation (3)
+                            </h2>
+</div>
+<div class="space-y-sm">
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border-l-4 border-l-tertiary-fixed-dim border-outline-variant border-y border-r rounded-xl p-4 shadow-md relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-5">
+<span class="material-symbols-outlined text-6xl" data-icon="soup_kitchen">soup_kitchen</span>
+</div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-md text-label-md text-primary">#ORD-8815</span>
+<div class="flex items-center gap-1 text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-sm" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm">08:12</span>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md">3x Steak Frites</span>
+<span class="px-2 py-1 bg-surface-container rounded text-[10px] font-bold">MED-RARE</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-md text-body-md">1x Garden Salad</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mb-4 overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full" style="width: 65%"></div>
+</div>
+<button class="w-full border border-primary text-primary hover:bg-surface-container-low font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                                    Mark as Ready
+                                </button>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border-l-4 border-l-tertiary-fixed-dim border-outline-variant border-y border-r rounded-xl p-4 shadow-md">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-md text-label-md text-primary">#ORD-8818</span>
+<div class="flex items-center gap-1 text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-sm" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm">05:40</span>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex justify-between">
+<span class="font-body-md text-body-md">1x Mushroom Risotto</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mb-4 overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full" style="width: 30%"></div>
+</div>
+<button class="w-full border border-primary text-primary hover:bg-surface-container-low font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                                    Mark as Ready
+                                </button>
+</div>
+</div>
+</section>
+<!-- Ready Column -->
+<section class="kanban-column flex flex-col gap-sm">
+<div class="flex items-center justify-between px-2 mb-2">
+<h2 class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                Ready for Pickup (2)
+                            </h2>
+</div>
+<div class="space-y-sm">
+<!-- Card 5 -->
+<div class="bg-secondary-container/10 border border-secondary/30 rounded-xl p-4 shadow-sm opacity-80">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-md text-label-md text-secondary">#ORD-8810</span>
+<div class="bg-secondary text-white px-2 py-0.5 rounded text-[10px] font-bold">READY</div>
+</div>
+<div class="space-y-2 mb-2">
+<div class="flex justify-between">
+<span class="font-body-md text-body-md line-through text-on-surface-variant">2x Smash Burger</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-md text-body-md line-through text-on-surface-variant">2x Cola Zero</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-4 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="done_all">done_all</span>
+<span class="font-label-sm text-label-sm">Awaiting Driver - Station A</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-secondary-container/10 border border-secondary/30 rounded-xl p-4 shadow-sm opacity-80">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-md text-label-md text-secondary">#ORD-8808</span>
+<div class="bg-secondary text-white px-2 py-0.5 rounded text-[10px] font-bold">READY</div>
+</div>
+<div class="space-y-2 mb-2">
+<div class="flex justify-between">
+<span class="font-body-md text-body-md line-through text-on-surface-variant">1x Margherita Pizza</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-4 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="done_all">done_all</span>
+<span class="font-label-sm text-label-sm">Internal Pickup - Station B</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-4 bg-surface-container-lowest border-t border-outline-variant relative z-50">
+<div class="flex justify-between items-center px-margin max-w-max-width mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-label-md text-label-md text-primary">© 2024 OrderFlow Pro</span>
+<nav class="hidden sm:flex gap-sm">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">System Status</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</nav>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="cloud_done">cloud_done</span>
+                Sync: <span id="last-sync">Just now</span>
+</div>
+</div>
+</footer>
+<!-- FAB (Suppressed based on platform rule for details/settings but kept for dashboard context) -->
+<button class="fixed bottom-24 right-8 bg-primary text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50 lg:hidden">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<script>
+        // Micro-interaction for syncing status
+        setInterval(() => {
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('last-sync').textContent = time;
+        }, 60000);
+
+        // Interaction for "Start Prep"
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerText.includes('Start Prep')) {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('div');
+                    card.classList.add('scale-95', 'opacity-50');
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                        // In a real app, logic to move to Preparation column would go here
+                    }, 300);
+                });
+            }
+        });
+    </script>
+</body></html>

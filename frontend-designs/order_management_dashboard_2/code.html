@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Management Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#6cf8bb",
+                        "on-surface-variant": "#45474c",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary": "#201100",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-primary-container": "#8590a6",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#c88000",
+                        "tertiary-container": "#3c2300",
+                        "surface-tint": "#545f73",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed": "#002113",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "inverse-primary": "#bcc7de",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#1e293b",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006c49",
+                        "primary": "#091426",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary-fixed": "#6ffbbe",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed": "#111c2d",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "outline": "#75777d",
+                        "primary-fixed": "#d8e3fb",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffddb8",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-secondary-container": "#00714d",
+                        "outline-variant": "#c5c6cd",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-dim": "#cbdbf5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "margin": "32px",
+                        "base": "4px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "xs": "8px",
+                        "gutter": "24px",
+                        "xl": "64px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Minimal custom CSS for things Tailwind doesn't handle natively */
+        .chart-container {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+        
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<!-- Chart.js for visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar (from JSON) -->
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 w-64 bg-surface border-r border-outline-variant py-md px-sm z-40">
+<!-- Header -->
+<div class="flex items-center gap-sm mb-lg px-sm">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+<img alt="System Logo" class="w-6 h-6 object-cover rounded" data-alt="A stylized geometric logo representing an enterprise software system, featuring interconnected nodes in professional navy and bright white colors. The design is modern, sharp, and corporate, emphasizing efficiency and data flow. Set against a solid dark background for high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKvIt-8JfF-HemjdxVJqcYZwVJlAjwnjEYfzWIk-L1lTkYlr2UBrLsbLaJTeWpj2KScsv08c-Dj5E1e8ahHCItGFIQ-VCyjT9hEue8BW3H8sx1T-9Csqo0McBzELJ5V5B14AeOhfEcOwTY404R8PgPeqC66WCPos2rP0QJRUYkMafPh3ViU2M_6iucULN8qHC6hKnv-mOwFBFselkU92lO6u_CfBXPURx0gw8GHioP1JlvJMHdzwl8dD0gP10dTJMdgvH2ngnIUxo"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">OrderFlow</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise SaaS</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-sm mb-md">
+<button class="w-full bg-primary text-on-primary py-xs px-sm rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Order
+            </button>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 flex flex-col gap-xs overflow-y-auto">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all active:scale-95 duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg border-r-2 border-primary text-primary bg-surface-container-low font-bold transition-all active:scale-95 duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                Orders
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all active:scale-95 duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">account_tree</span>
+                Workflow Tracking
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all active:scale-95 duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">analytics</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all active:scale-95 duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">description</span>
+                Reports
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all active:scale-95 duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">settings</span>
+                Settings
+            </a>
+</nav>
+<!-- Footer Links -->
+<div class="mt-auto pt-md flex flex-col gap-xs">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all active:scale-95 duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">support_agent</span>
+                Support
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-lowest transition-all active:scale-95 duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-error transition-colors">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (from JSON) -->
+<header class="w-full h-16 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-sm sticky top-0 z-30">
+<!-- Mobile Menu Toggle (only visible on mobile) -->
+<button class="md:hidden p-xs text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Brand (hidden on md+ since sidebar has it, visible on mobile) -->
+<div class="md:hidden font-headline-md text-headline-md font-bold text-primary">
+                OrderFlow Pro
+            </div>
+<!-- Search (Left aligned per JSON) -->
+<div class="hidden md:flex flex-1 max-w-md mx-sm relative group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-10 pl-xl pr-sm bg-surface rounded-lg border border-outline-variant text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow" placeholder="Search orders, customers..." type="text"/>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-xs">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer active:opacity-80 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-xs"></div>
+<button class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant hover:border-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Professional headshot of a young male software professional, smiling slightly. Bright, even lighting with a clean, light grey background. High resolution, sharp focus on the face, representing a typical corporate tech user profile image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbTawumywWfE4Uep0jKEqvll9nxjDC5CpB1tS-hfV_4tG5Lq8eVin0ls7KJj-C8HtAZ-c5YB6gE9pR1QRlwO91xLH7XIXYevJqH2ZpFk69zcYuYSBZg4TKoLBasjkDfqfe02jh-K2QzwiwRjrqQvLl1luua3iW-lWQFUNq0pe0YaggXFxXpXA1GpZqI5q2hF4uU0J5uUIhWAVvUYmQQfaj8-Rlvocn6N7tQjnIbR6ddqJGsEYCV7uVmRhvGjE9wvu9ftHR7_um5p4"/>
+</button>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="flex-1 p-sm md:p-margin max-w-[1280px] w-full mx-auto space-y-lg overflow-x-hidden">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Orders Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage and track your operational workflow.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-sm py-xs bg-surface-container-lowest border border-outline-variant text-primary rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        Last 30 Days
+                    </button>
+<button class="px-sm py-xs bg-surface-container-lowest border border-outline-variant text-primary rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<!-- Bento Grid: KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary-fixed rounded-full opacity-20 group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">Total Orders</p>
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-xs rounded-lg">shopping_bag</span>
+</div>
+<div class="z-10">
+<h3 class="font-headline-xl text-headline-xl text-primary">1,248</h3>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+<span class="font-label-sm text-label-sm text-secondary">+12.5%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-tertiary-fixed rounded-full opacity-20 group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">In Progress</p>
+<span class="material-symbols-outlined text-tertiary-fixed-dim bg-tertiary-fixed p-xs rounded-lg text-[#b87600]">pending_actions</span>
+</div>
+<div class="z-10">
+<h3 class="font-headline-xl text-headline-xl text-primary">142</h3>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-outline-variant">trending_flat</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">0.0%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-secondary-container rounded-full opacity-20 group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">Delivered</p>
+<span class="material-symbols-outlined text-secondary bg-secondary-container/30 p-xs rounded-lg">local_shipping</span>
+</div>
+<div class="z-10">
+<h3 class="font-headline-xl text-headline-xl text-primary">1,084</h3>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+<span class="font-label-sm text-label-sm text-secondary">+15.2%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-error-container rounded-full opacity-20 group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">Cancelled</p>
+<span class="material-symbols-outlined text-error bg-error-container p-xs rounded-lg">cancel</span>
+</div>
+<div class="z-10">
+<h3 class="font-headline-xl text-headline-xl text-primary">22</h3>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_down</span>
+<span class="font-label-sm text-label-sm text-secondary">-4.1%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Section: Orders Table Surface -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+<!-- Toolbar -->
+<div class="p-sm md:p-md border-b border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-sm bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-primary">Recent Orders</h3>
+<div class="flex flex-wrap items-center gap-xs w-full md:w-auto">
+<!-- Search -->
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-xs top-1/2 -translate-y-1/2 text-outline-variant text-[20px]">search</span>
+<input class="w-full pl-8 pr-sm py-xs bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm focus:ring-1 focus:ring-primary focus:border-primary transition-shadow" placeholder="Search ID or Customer" type="text"/>
+</div>
+<!-- Filters -->
+<div class="flex gap-xs">
+<button class="px-sm py-xs bg-surface border border-outline-variant rounded-full font-label-sm text-label-sm text-primary hover:bg-surface-container-low transition-colors whitespace-nowrap">All</button>
+<button class="px-sm py-xs bg-surface border border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-low transition-colors whitespace-nowrap">Active</button>
+<button class="px-sm py-xs bg-surface border border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-low transition-colors whitespace-nowrap flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                                More
+                            </button>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead class="bg-surface-bright border-b border-outline-variant">
+<tr>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant font-medium">Order ID</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant font-medium">Customer</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant font-medium">Item</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant font-medium">Amount</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant font-medium">Status</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant font-medium">Time</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Row 1 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="p-sm font-body-sm text-body-sm font-medium text-primary">#ORD-092</td>
+<td class="p-sm">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-label-md text-label-md">JD</div>
+<span class="font-body-sm text-body-sm text-on-surface">John Doe</span>
+</div>
+</td>
+<td class="p-sm font-body-sm text-body-sm text-on-surface-variant">Enterprise License</td>
+<td class="p-sm font-body-sm text-body-sm text-primary font-medium">$1,250.00</td>
+<td class="p-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Delivered
+                                    </span>
+</td>
+<td class="p-sm font-body-sm text-body-sm text-on-surface-variant">10:42 AM</td>
+<td class="p-sm text-right">
+<button class="text-outline-variant hover:text-primary transition-colors p-1 rounded hover:bg-surface-container-low opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="p-sm font-body-sm text-body-sm font-medium text-primary">#ORD-091</td>
+<td class="p-sm">
+<div class="flex items-center gap-xs">
+<img alt="Customer avatar" class="w-8 h-8 rounded-full object-cover" data-alt="Headshot of a smiling young professional woman with dark hair tied back. Clean, light background. Representing a corporate software client in a typical business setting. Soft, natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl2si0HHMD9cXOhzGoLE2JWl64KvcdocmVg7MJzihpJ83EkEoqEsZDoyDG7t0aRTWW9ownx2XOCWp1pXtziOPBsSGu70OTY6WtVmOFgGuZEOBUjEXLk-jK2een2zCefad6Xs_a1xAKWU-SAeg4UdDI3-_TadR7BHBq9bNyz_1EIXVIDnymtd7RhEL3V4NDWQXwW6YUGu1W9t5yBBH2Zff47pE_A5oUnglgTdQovL4pZ1dXW9fsEnfQZ8RgOGc4R_6dzyNp4aw5rGI"/>
+<span class="font-body-sm text-body-sm text-on-surface">Sarah Smith</span>
+</div>
+</td>
+<td class="p-sm font-body-sm text-body-sm text-on-surface-variant">Pro Plan Upgrade</td>
+<td class="p-sm font-body-sm text-body-sm text-primary font-medium">$299.00</td>
+<td class="p-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-tertiary-fixed text-[#b87600] font-label-sm text-label-sm gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#b87600]"></span> In Progress
+                                    </span>
+</td>
+<td class="p-sm font-body-sm text-body-sm text-on-surface-variant">09:15 AM</td>
+<td class="p-sm text-right">
+<button class="text-outline-variant hover:text-primary transition-colors p-1 rounded hover:bg-surface-container-low opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="p-sm font-body-sm text-body-sm font-medium text-primary">#ORD-090</td>
+<td class="p-sm">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-label-md text-label-md">MW</div>
+<span class="font-body-sm text-body-sm text-on-surface">Michael Wong</span>
+</div>
+</td>
+<td class="p-sm font-body-sm text-body-sm text-on-surface-variant">API Integration</td>
+<td class="p-sm font-body-sm text-body-sm text-primary font-medium">$850.00</td>
+<td class="p-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Delivered
+                                    </span>
+</td>
+<td class="p-sm font-body-sm text-body-sm text-on-surface-variant">Yesterday</td>
+<td class="p-sm text-right">
+<button class="text-outline-variant hover:text-primary transition-colors p-1 rounded hover:bg-surface-container-low opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="p-sm font-body-sm text-body-sm font-medium text-primary">#ORD-089</td>
+<td class="p-sm">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-label-md text-label-md">AL</div>
+<span class="font-body-sm text-body-sm text-on-surface">Amanda Lee</span>
+</div>
+</td>
+<td class="p-sm font-body-sm text-body-sm text-on-surface-variant">Basic Plan</td>
+<td class="p-sm font-body-sm text-body-sm text-primary font-medium">$49.00</td>
+<td class="p-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-error-container text-error font-label-sm text-label-sm gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Cancelled
+                                    </span>
+</td>
+<td class="p-sm font-body-sm text-body-sm text-on-surface-variant">Yesterday</td>
+<td class="p-sm text-right">
+<button class="text-outline-variant hover:text-primary transition-colors p-1 rounded hover:bg-surface-container-low opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-sm border-t border-outline-variant flex items-center justify-between bg-surface-bright">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Showing 1 to 4 of 1,248 entries</p>
+<div class="flex items-center gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-outline-variant hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-label-sm text-label-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-label-sm text-label-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-label-sm text-label-sm">3</button>
+<span class="text-outline-variant">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Charts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-sm pb-lg">
+<!-- Donut Chart -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col h-[350px]">
+<h3 class="font-headline-md text-headline-md text-primary mb-sm">Status Distribution</h3>
+<div class="flex-1 chart-container flex items-center justify-center">
+<canvas id="donutChart"></canvas>
+</div>
+</div>
+<!-- Line Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col h-[350px]">
+<div class="flex justify-between items-center mb-sm">
+<h3 class="font-headline-md text-headline-md text-primary">Success Rate</h3>
+<select class="bg-surface border border-outline-variant rounded-md py-1 pl-2 pr-8 font-body-sm text-body-sm text-on-surface focus:ring-1 focus:ring-primary focus:border-primary">
+<option>This Week</option>
+<option>This Month</option>
+</select>
+</div>
+<div class="flex-1 chart-container">
+<canvas id="lineChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Chart Initialization Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Colors from Tailwind config
+            const colors = {
+                primary: '#091426',
+                primaryFixed: '#d8e3fb',
+                secondary: '#006c49',
+                secondaryContainer: '#6cf8bb',
+                tertiary: '#201100',
+                tertiaryFixed: '#ffddb8',
+                error: '#ba1a1a',
+                outline: '#c5c6cd'
+            };
+
+            // Donut Chart
+            const donutCtx = document.getElementById('donutChart').getContext('2d');
+            new Chart(donutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Delivered', 'In Progress', 'Cancelled'],
+                    datasets: [{
+                        data: [1084, 142, 22],
+                        backgroundColor: [
+                            colors.secondary,
+                            '#d97706', // Muted amber for in progress
+                            colors.error
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Line Chart
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            
+            // Create gradient
+            let gradient = lineCtx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(9, 20, 38, 0.2)'); // primary with opacity
+            gradient.addColorStop(1, 'rgba(9, 20, 38, 0)');
+
+            new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Successful Orders',
+                        data: [120, 150, 140, 180, 160, 210, 190],
+                        borderColor: colors.primary,
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: colors.primary,
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: colors.primary,
+                            titleFont: { family: "'Inter', sans-serif", size: 12 },
+                            bodyFont: { family: "'Inter', sans-serif", size: 14, weight: 'bold' },
+                            padding: 10,
+                            displayColors: false,
+                            cornerRadius: 4
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: colors.outline,
+                                drawBorder: false,
+                                tickLength: 0,
+                                lineWidth: 0.5,
+                                borderDash: [5, 5]
+                            },
+                            ticks: {
+                                font: { family: "'Inter', sans-serif", size: 12 },
+                                color: '#45474c', // on-surface-variant
+                                padding: 10
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: { family: "'Inter', sans-serif", size: 12 },
+                                color: '#45474c',
+                                padding: 10
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Center - OrderFlow Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "tertiary-container": "#3c2300",
+                    "primary-fixed-dim": "#bcc7de",
+                    "inverse-surface": "#213145",
+                    "on-surface": "#0b1c30",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#c88000",
+                    "on-primary-container": "#8590a6",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-secondary-fixed": "#002113",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-fixed": "#111c2d",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-bright": "#f8f9ff",
+                    "surface": "#f8f9ff",
+                    "primary": "#091426",
+                    "surface-tint": "#545f73",
+                    "on-surface-variant": "#45474c",
+                    "surface-dim": "#cbdbf5",
+                    "outline": "#75777d",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#201100",
+                    "secondary": "#006c49",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-container": "#1e293b",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-container": "#e5eeff",
+                    "primary-fixed": "#d8e3fb",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline-variant": "#c5c6cd",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bcc7de",
+                    "secondary-container": "#6cf8bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "md": "24px",
+                    "max-width": "1280px",
+                    "lg": "40px",
+                    "xl": "64px",
+                    "sm": "16px",
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen text-on-surface">
+<!-- TopNavBar (Mobile Shell) -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-primary-container border-b border-outline-variant dark:border-outline flex justify-between items-center px-4 h-16 w-full z-50">
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-primary-fixed-dim">Notifications</h1>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-primary" data-icon="settings">settings</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-primary" data-icon="help">help</span>
+</button>
+</div>
+</header>
+<main class="pb-24">
+<!-- Filtering Tabs -->
+<div class="sticky top-16 bg-background z-40 px-4 py-3 border-b border-outline-variant/30 backdrop-blur-md">
+<div class="flex gap-2 overflow-x-auto hide-scrollbar">
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary whitespace-nowrap transition-all">
+                    All Alerts
+                </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all whitespace-nowrap border border-outline-variant/50">
+                    Orders
+                </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all whitespace-nowrap border border-outline-variant/50">
+                    Kitchen
+                </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all whitespace-nowrap border border-outline-variant/50">
+                    Delivery
+                </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all whitespace-nowrap border border-outline-variant/50">
+                    System
+                </button>
+</div>
+</div>
+<!-- Notification List -->
+<div class="p-4 space-y-3">
+<!-- Alert Item: Critical -->
+<div class="bg-surface-container-lowest border-l-4 border-error p-4 rounded-xl shadow-sm flex gap-4 items-start animate-fade-in">
+<div class="bg-error-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="report" style="font-variation-settings: 'FILL' 1;">report</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-error uppercase tracking-wider">Critical System</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">2m ago</span>
+</div>
+<h3 class="font-body-md text-body-md font-bold text-on-surface">Kitchen Printer Offline</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Printer #04 (Main Kitchen) is not responding. 8 orders queued.</p>
+<div class="pt-2 flex gap-2">
+<button class="px-3 py-1.5 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm">Troubleshoot</button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-lg font-label-sm text-label-sm">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Alert Item: Info/Order -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 p-4 rounded-xl flex gap-4 items-start relative overflow-hidden">
+<div class="bg-secondary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="receipt_long">receipt_long</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-secondary font-bold">New Order #4492</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">15m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Large order received from "Table 12". Waiting for kitchen confirmation.</p>
+</div>
+<div class="w-2 h-2 bg-secondary rounded-full absolute top-4 right-4"></div>
+</div>
+<!-- Alert Item: Delivery -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 p-4 rounded-xl flex gap-4 items-start">
+<div class="bg-surface-container-high p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="moped">moped</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Delivery Update</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">45m ago</span>
+</div>
+<h3 class="font-body-md text-body-md font-bold text-on-surface">Courier Arrived</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">John D. has arrived for order #4480.</p>
+</div>
+</div>
+<!-- Section Label -->
+<div class="pt-4 pb-2">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest px-1">Yesterday</h4>
+</div>
+<!-- Alert Item: Maintenance -->
+<div class="bg-surface-container-lowest opacity-80 border border-outline-variant/30 p-4 rounded-xl flex gap-4 items-start">
+<div class="bg-surface-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="monitor_heart">monitor_heart</span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Monitoring</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">24h ago</span>
+</div>
+<h3 class="font-body-md text-body-md text-on-surface">System Performance Report</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Weekly latency was within optimal range (45ms avg).</p>
+</div>
+</div>
+<!-- Empty State / No More Notifications -->
+<div class="flex flex-col items-center justify-center py-12 text-center space-y-4">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-4xl" data-icon="notifications_off">notifications_off</span>
+</div>
+<div class="space-y-1">
+<p class="font-headline-md text-headline-md text-on-surface-variant">End of Alerts</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[200px]">You've reviewed all recent system notifications.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 right-0 h-16 bg-surface-container-low dark:bg-inverse-surface flex justify-around items-center px-4 z-50 md:hidden">
+<div class="flex flex-col items-center text-on-surface-variant transition-all duration-200 ease-in-out cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant transition-all duration-200 ease-in-out cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant transition-all duration-200 ease-in-out cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-label-sm text-label-sm">Kitchen</span>
+</div>
+<div class="flex flex-col items-center text-primary dark:text-primary-fixed-dim font-bold bg-surface-container-high dark:bg-primary-container rounded-lg p-2 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</div>
+</nav>
+<script>
+        // Simple logic for tab selection
+        const tabs = document.querySelectorAll('.overflow-x-auto button');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('bg-primary', 'text-on-primary');
+                    t.classList.add('bg-surface-container', 'text-on-surface-variant');
+                });
+                tab.classList.remove('bg-surface-container', 'text-on-surface-variant');
+                tab.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+
+        // Add micro-interaction for notification dismissal
+        document.querySelectorAll('button').forEach(btn => {
+            if(btn.innerText === 'Dismiss') {
+                btn.addEventListener('click', (e) => {
+                    const card = e.target.closest('.bg-surface-container-lowest');
+                    card.style.transform = 'translateX(100%)';
+                    card.style.opacity = '0';
+                    card.style.transition = 'all 0.3s ease';
+                    setTimeout(() => card.remove(), 300);
+                });
+            }
+        });
+    </script>
+</body></html>

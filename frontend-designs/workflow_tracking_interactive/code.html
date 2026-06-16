@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workflow Tracking - CulinaryOps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "primary-fixed": "#ffdad4",
+                            "on-primary-fixed-variant": "#920601",
+                            "secondary-fixed": "#fbddc7",
+                            "secondary-fixed-dim": "#dec1ac",
+                            "surface-variant": "#e8e1df",
+                            "on-tertiary-container": "#fbf8ef",
+                            "surface-container-high": "#ede7e5",
+                            "outline-variant": "#e3beb8",
+                            "surface-container-lowest": "#ffffff",
+                            "on-secondary": "#ffffff",
+                            "error": "#ba1a1a",
+                            "background": "#fff8f6",
+                            "primary": "#ae2012",
+                            "on-secondary-fixed": "#28180b",
+                            "surface-container": "#f3ecea",
+                            "on-tertiary-fixed-variant": "#484741",
+                            "primary-fixed-dim": "#ffb4a7",
+                            "error-container": "#ffdad6",
+                            "surface-container-low": "#f9f2f0",
+                            "on-primary-container": "#fff6f5",
+                            "on-tertiary": "#ffffff",
+                            "on-primary": "#ffffff",
+                            "surface-bright": "#fff8f6",
+                            "surface-container-highest": "#e8e1df",
+                            "on-primary-fixed": "#410100",
+                            "secondary-container": "#f8dac5",
+                            "on-background": "#1d1b1a",
+                            "outline": "#8f706b",
+                            "on-secondary-container": "#755e4d",
+                            "inverse-on-surface": "#f6efed",
+                            "tertiary-fixed-dim": "#c9c6be",
+                            "on-error-container": "#93000a",
+                            "on-surface-variant": "#5a403c",
+                            "on-error": "#ffffff",
+                            "secondary": "#705a49",
+                            "surface": "#fff8f6",
+                            "tertiary": "#5a5a53",
+                            "inverse-primary": "#ffb4a7",
+                            "tertiary-fixed": "#e5e2d9",
+                            "surface-dim": "#dfd9d7",
+                            "primary-container": "#d13a28",
+                            "inverse-surface": "#33302f",
+                            "surface-tint": "#b52617",
+                            "on-surface": "#1d1b1a",
+                            "tertiary-container": "#73726b",
+                            "on-secondary-fixed-variant": "#574333",
+                            "on-tertiary-fixed": "#1c1c17"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "xs": "4px",
+                            "xl": "64px",
+                            "gutter": "24px",
+                            "md": "24px",
+                            "margin-mobile": "16px",
+                            "base": "8px",
+                            "lg": "40px",
+                            "margin-desktop": "48px",
+                            "sm": "12px"
+                    },
+                    "fontFamily": {
+                            "headline-md": ["Plus Jakarta Sans"],
+                            "body-lg": ["Plus Jakarta Sans"],
+                            "label-md": ["Plus Jakarta Sans"],
+                            "display-lg": ["Plus Jakarta Sans"],
+                            "body-md": ["Plus Jakarta Sans"],
+                            "label-sm": ["Plus Jakarta Sans"],
+                            "headline-lg-mobile": ["Plus Jakarta Sans"],
+                            "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                            "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .timeline-line {
+            width: 2px;
+            background-color: #e3beb8;
+            position: absolute;
+            left: 23px;
+            top: 48px;
+            bottom: 0;
+            z-index: 0;
+        }
+        .timeline-line-active {
+            width: 2px;
+            background-color: #22c55e;
+            position: absolute;
+            left: 23px;
+            top: 48px;
+            height: 60%;
+            z-index: 1;
+        }
+        .timeline-line-error {
+            width: 2px;
+            background-color: #ba1a1a;
+            position: absolute;
+            left: 23px;
+            top: 48px;
+            height: 100%;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container text-primary dark:text-primary-fixed-dim font-label-md text-label-md h-screen w-64 left-0 sticky border-r border-outline-variant dark:border-outline flex flex-col p-md gap-base hidden md:flex z-50">
+<div class="mb-lg">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">CulinaryOps</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Kitchen Admin</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-80">Terminal 04</p>
+</div>
+<div class="flex-grow flex flex-col gap-base">
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant hover:bg-surface-variant hover:text-on-surface-variant rounded-lg transition-transform duration-200 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs bg-primary-container text-on-primary-container font-semibold rounded-lg transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+                Active Orders
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant hover:bg-surface-variant hover:text-on-surface-variant rounded-lg transition-transform duration-200 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">history</span>
+                History
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant hover:bg-surface-variant hover:text-on-surface-variant rounded-lg transition-transform duration-200 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+                Insights
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-base">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:bg-surface-tint transition-colors">
+                New Order
+            </button>
+<div class="flex flex-col gap-xs pt-md border-t border-outline-variant">
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant hover:bg-surface-variant hover:text-on-surface-variant rounded-lg transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant hover:bg-surface-variant hover:text-on-surface-variant rounded-lg transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+                    Support
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim w-full top-0 sticky border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-gutter mx-auto z-40 md:hidden">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">CulinaryOps</div>
+<div class="flex gap-md cursor-pointer active:scale-95 duration-150">
+<span class="material-symbols-outlined hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all p-xs rounded-full">notifications</span>
+<span class="material-symbols-outlined hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all p-xs rounded-full">account_circle</span>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-background flex justify-center">
+<div class="max-w-4xl w-full flex flex-col gap-lg">
+<div class="flex justify-between items-end border-b border-outline-variant pb-md">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-xs">Order Tracking</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Ticket #8492-B • Table 12</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-sm py-xs rounded-full border border-primary text-primary font-label-md text-label-md bg-surface hover:bg-surface-container-low transition-colors active" id="toggle-success">
+                            Success Path
+                        </button>
+<button class="px-sm py-xs rounded-full border border-outline text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors" id="toggle-error">
+                            Failure Path
+                        </button>
+</div>
+</div>
+<!-- Success Timeline -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md md:p-xl relative shadow-sm transition-opacity duration-300" id="timeline-success">
+<div class="timeline-line"></div>
+<div class="timeline-line-active"></div>
+<div class="flex flex-col gap-lg">
+<!-- Step 1 -->
+<div class="flex gap-md relative z-10">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-100 flex items-center justify-center border-2 border-green-500 bg-surface-container-lowest">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</div>
+<div class="pt-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Order Placed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Customer submitted order via terminal.</p>
+<span class="font-label-sm text-label-sm text-tertiary mt-xs inline-block">10:20 AM</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-md relative z-10">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-100 flex items-center justify-center border-2 border-green-500 bg-surface-container-lowest">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div class="pt-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Payment Processing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Authorizing credit card transaction.</p>
+<span class="font-label-sm text-label-sm text-tertiary mt-xs inline-block">10:22 AM</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-md relative z-10">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-100 flex items-center justify-center border-2 border-green-500 bg-surface-container-lowest">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="pt-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Payment Success</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Transaction approved. Order sent to kitchen.</p>
+<span class="font-label-sm text-label-sm text-tertiary mt-xs inline-block">10:23 AM</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex gap-md relative z-10">
+<div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center border-2 border-primary bg-surface-container-lowest shadow-[0_4px_12px_rgba(74,55,40,0.08)]">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div class="pt-sm bg-surface-container-low p-md rounded-lg flex-1 border border-primary-fixed-dim">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-md text-headline-md text-primary">Kitchen Preparation</h3>
+<span class="bg-primary text-on-primary font-label-sm text-label-sm px-2 py-1 rounded">In Progress</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Station 2 is currently preparing the mains.</p>
+<div class="h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary mt-sm inline-block">Started: 10:25 AM</span>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="flex gap-md relative z-10 opacity-50">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center border-2 border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">room_service</span>
+</div>
+<div class="pt-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface-variant">Food Ready</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Awaiting runner.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Error Timeline (Hidden by default) -->
+<div class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-md md:p-xl relative shadow-sm transition-opacity duration-300" id="timeline-error">
+<div class="timeline-line"></div>
+<div class="timeline-line-error"></div>
+<div class="flex flex-col gap-lg">
+<!-- Step 1 -->
+<div class="flex gap-md relative z-10">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-100 flex items-center justify-center border-2 border-green-500 bg-surface-container-lowest">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</div>
+<div class="pt-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Order Placed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Customer submitted order via terminal.</p>
+<span class="font-label-sm text-label-sm text-tertiary mt-xs inline-block">10:20 AM</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-md relative z-10">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-error-container flex items-center justify-center border-2 border-error bg-surface-container-lowest shadow-[0_4px_12px_rgba(74,55,40,0.08)]">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div class="pt-sm bg-error-container p-md rounded-lg flex-1 border border-error">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-md text-headline-md text-error">Payment Failed</h3>
+<span class="bg-error text-on-error font-label-sm text-label-sm px-2 py-1 rounded">Declined</span>
+</div>
+<p class="font-body-md text-body-md text-on-error-container">Insufficient funds or card error. Please request another form of payment.</p>
+<span class="font-label-sm text-label-sm text-on-error-container opacity-80 mt-sm inline-block">10:22 AM</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-md relative z-10">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center border-2 border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<div class="pt-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface-variant">Cancelled</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Order voided by system.</p>
+<span class="font-label-sm text-label-sm text-tertiary mt-xs inline-block">10:25 AM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        const btnSuccess = document.getElementById('toggle-success');
+        const btnError = document.getElementById('toggle-error');
+        const timelineSuccess = document.getElementById('timeline-success');
+        const timelineError = document.getElementById('timeline-error');
+
+        btnSuccess.addEventListener('click', () => {
+            timelineSuccess.classList.remove('hidden');
+            timelineError.classList.add('hidden');
+            
+            btnSuccess.classList.replace('border-outline', 'border-primary');
+            btnSuccess.classList.replace('text-on-surface-variant', 'text-primary');
+            btnSuccess.classList.add('bg-surface');
+            
+            btnError.classList.replace('border-primary', 'border-outline');
+            btnError.classList.replace('text-primary', 'text-on-surface-variant');
+            btnError.classList.remove('bg-surface');
+        });
+
+        btnError.addEventListener('click', () => {
+            timelineError.classList.remove('hidden');
+            timelineSuccess.classList.add('hidden');
+            
+            btnError.classList.replace('border-outline', 'border-primary');
+            btnError.classList.replace('text-on-surface-variant', 'text-primary');
+            btnError.classList.add('bg-surface');
+            
+            btnSuccess.classList.replace('border-primary', 'border-outline');
+            btnSuccess.classList.replace('text-primary', 'text-on-surface-variant');
+            btnSuccess.classList.remove('bg-surface');
+        });
+    </script>
+</body></html>

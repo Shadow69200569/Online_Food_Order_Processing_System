@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Order - CulinaryFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#bcc7de",
+                      "surface-container": "#e5eeff",
+                      "surface-variant": "#d3e4fe",
+                      "surface": "#f8f9ff",
+                      "on-secondary-fixed": "#002113",
+                      "on-tertiary-container": "#c88000",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "primary": "#091426",
+                      "on-surface-variant": "#45474c",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-primary-container": "#8590a6",
+                      "inverse-surface": "#213145",
+                      "surface-dim": "#cbdbf5",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-secondary-container": "#00714d",
+                      "outline-variant": "#c5c6cd",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#6cf8bb",
+                      "primary-container": "#1e293b",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#0b1c30",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-background": "#0b1c30",
+                      "secondary": "#006c49",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary-container": "#3c2300",
+                      "surface-container-high": "#dce9ff",
+                      "on-primary-fixed": "#111c2d",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary": "#201100",
+                      "surface-tint": "#545f73",
+                      "background": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#bcc7de",
+                      "outline": "#75777d",
+                      "primary-fixed": "#d8e3fb",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#3c475a",
+                      "tertiary-fixed": "#ffddb8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "base": "4px",
+                      "gutter": "24px",
+                      "sm": "16px",
+                      "xl": "64px",
+                      "lg": "40px",
+                      "max-width": "1280px",
+                      "xs": "8px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-xl": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .spinner {
+              border: 2px solid theme('colors.surface');
+              border-top-color: transparent;
+              border-radius: 50%;
+              width: 16px;
+              height: 16px;
+              animation: spin 1s linear infinite;
+              display: inline-block;
+          }
+          @keyframes spin { 
+              to { transform: rotate(360deg); } 
+          }
+      </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant docked full-width top-0 flex justify-between items-center w-full px-margin max-w-max-width mx-auto h-16 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">CulinaryFlow</span>
+<nav class="hidden md:flex gap-sm ml-md">
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-200 px-3 py-2" href="#">Dashboard</a>
+<a aria-current="page" class="text-primary border-b-2 border-primary pb-1 font-bold font-label-md text-label-md hover:text-primary transition-colors duration-200 px-3 py-2" href="#">Orders</a>
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-200 px-3 py-2" href="#">Kitchen</a>
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-200 px-3 py-2" href="#">Inventory</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<button class="bg-primary text-on-primary hover:bg-primary-container px-4 py-2 rounded-DEFAULT font-label-md text-label-md transition-colors hidden sm:block">Create Order</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="Administrator Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnoGJ3dQeVVyPigCw4N36Rm5aTtam24uIV8VcukmDUz6qGSuYINnFEbvYVhARvAWbOdWqsmoARxWUYLZwquz4Cl9DpNMfAg13pPLuF0RgNZxqz_pKitF1VBNtbCH4cOLrBJ_lx6qjyS2Jm6ZE-XcXz5bCAcOh1DsCdeTLxYGXFifjof17SiQixitK9GkKlIL-_9YsgZU_uH7hxBnd0F6GML-RuV6gfFR0mDeiLDulmuGlXZCOE0q9lvcbEvLG4g99rS5TKUkmQQmE"/>
+</div>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center p-sm md:p-lg">
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm relative overflow-hidden">
+<div class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg md:font-headline-lg md:text-headline-lg text-primary mb-xs">New Order</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enter details to initiate a new food order.</p>
+</div>
+<!-- Alert Container -->
+<div class="hidden mb-sm p-sm rounded-lg border flex items-start gap-sm transition-all duration-300" id="alert-container">
+<span class="material-symbols-outlined mt-0.5" id="alert-icon" style="font-variation-settings: 'FILL' 1;">info</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md mb-base" id="alert-title"></p>
+<p class="font-body-sm text-body-sm" id="alert-message"></p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="hideAlert()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-sm" id="order-form" novalidate="">
+<div class="flex flex-col gap-base">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="customerName">Customer Name</label>
+<input class="w-full h-[40px] px-3 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="customerName" name="customerName" placeholder="e.g. Jane Doe" required="" type="text"/>
+<p class="hidden font-body-sm text-body-sm text-error mt-base" id="customerName-error">Customer name is required.</p>
+</div>
+<div class="flex flex-col gap-base">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="foodItem">Food Item</label>
+<select class="w-full h-[40px] px-3 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all appearance-none cursor-pointer" id="foodItem" name="foodItem" required="">
+<option disabled="" selected="" value="">Select an item...</option>
+<option value="artisan_burger">Artisan Burger</option>
+<option value="truffle_pasta">Truffle Pasta</option>
+<option value="vegan_bowl">Vegan Poke Bowl</option>
+<option value="steak_frites">Steak Frites</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant" style="top: calc(50% + 4px);">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error mt-base" id="foodItem-error">Please select a food item.</p>
+</div>
+<div class="flex flex-col gap-base">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="amount">Quantity</label>
+<input class="w-full h-[40px] px-3 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="amount" min="1" name="amount" placeholder="1" required="" step="1" type="number"/>
+<p class="hidden font-body-sm text-body-sm text-error mt-base" id="amount-error">Please enter a valid quantity (minimum 1).</p>
+</div>
+<div class="pt-sm border-t border-outline-variant mt-sm flex justify-end gap-sm">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant text-primary rounded-DEFAULT font-label-md text-label-md hover:bg-surface-variant transition-colors" onclick="resetForm()" type="button">Cancel</button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-DEFAULT font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center justify-center gap-2 min-w-[120px]" id="submit-btn" type="submit">
+<span id="submit-text">Place Order</span>
+<span class="spinner hidden" id="submit-spinner"></span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-outline-variant docked full-width bottom-0 w-full z-40 mt-auto">
+<div class="flex justify-between items-center w-full px-margin py-sm max-w-max-width mx-auto flex-col md:flex-row gap-sm md:gap-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 CulinaryFlow Order Management System. Proprietary and Confidential.</span>
+<div class="flex gap-sm">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline decoration-primary transition-all" href="#">System Status</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline decoration-primary transition-all" href="#">API Docs</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline decoration-primary transition-all" href="#">Internal Support</a>
+</div>
+</div>
+</footer>
+<script>
+        const form = document.getElementById('order-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitSpinner = document.getElementById('submit-spinner');
+        const alertContainer = document.getElementById('alert-container');
+        const alertIcon = document.getElementById('alert-icon');
+        const alertTitle = document.getElementById('alert-title');
+        const alertMessage = document.getElementById('alert-message');
+
+        function hideAlert() {
+            alertContainer.classList.add('hidden');
+        }
+
+        function showAlert(type, title, message) {
+            alertContainer.classList.remove('hidden', 'bg-error-container', 'border-error', 'text-on-error-container', 'bg-secondary-container', 'border-secondary', 'text-on-secondary-container');
+            
+            if (type === 'success') {
+                alertContainer.classList.add('bg-secondary-container', 'border-secondary', 'text-on-secondary-container');
+                alertIcon.textContent = 'check_circle';
+                alertIcon.classList.remove('text-error');
+                alertIcon.classList.add('text-secondary');
+                alertTitle.classList.remove('text-on-error-container');
+                alertTitle.classList.add('text-on-secondary-container');
+                alertMessage.classList.remove('text-on-error-container');
+                alertMessage.classList.add('text-on-secondary-container');
+            } else {
+                alertContainer.classList.add('bg-error-container', 'border-error', 'text-on-error-container');
+                alertIcon.textContent = 'error';
+                alertIcon.classList.remove('text-secondary');
+                alertIcon.classList.add('text-error');
+                alertTitle.classList.remove('text-on-secondary-container');
+                alertTitle.classList.add('text-on-error-container');
+                alertMessage.classList.remove('text-on-secondary-container');
+                alertMessage.classList.add('text-on-error-container');
+            }
+
+            alertTitle.textContent = title;
+            alertMessage.textContent = message;
+        }
+
+        function resetForm() {
+            form.reset();
+            hideAlert();
+            clearErrors();
+        }
+
+        function clearErrors() {
+            ['customerName', 'foodItem', 'amount'].forEach(id => {
+                const input = document.getElementById(id);
+                const error = document.getElementById(`${id}-error`);
+                input.classList.remove('border-error', 'focus:ring-error', 'focus:border-error');
+                input.classList.add('border-outline-variant', 'focus:ring-primary', 'focus:border-primary');
+                error.classList.add('hidden');
+            });
+        }
+
+        function validateField(id, condition) {
+            const input = document.getElementById(id);
+            const error = document.getElementById(`${id}-error`);
+            if (!condition) {
+                input.classList.remove('border-outline-variant', 'focus:ring-primary', 'focus:border-primary');
+                input.classList.add('border-error', 'focus:ring-error', 'focus:border-error');
+                error.classList.remove('hidden');
+                return false;
+            } else {
+                input.classList.remove('border-error', 'focus:ring-error', 'focus:border-error');
+                input.classList.add('border-outline-variant', 'focus:ring-primary', 'focus:border-primary');
+                error.classList.add('hidden');
+                return true;
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert();
+            clearErrors();
+
+            const customerName = document.getElementById('customerName').value.trim();
+            const foodItem = document.getElementById('foodItem').value;
+            const amount = document.getElementById('amount').value;
+
+            let isValid = true;
+            isValid = validateField('customerName', customerName !== '') && isValid;
+            isValid = validateField('foodItem', foodItem !== '') && isValid;
+            isValid = validateField('amount', amount && Number(amount) >= 1) && isValid;
+
+            if (!isValid) return;
+
+            // Loading state
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+            submitText.textContent = 'Processing...';
+            submitSpinner.classList.remove('hidden');
+
+            // Mock API Call
+            try {
+                await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate latency
+                
+                // Simulate random success/failure
+                if (Math.random() > 0.2) {
+                    showAlert('success', 'Order Created', `Successfully placed order for ${amount}x ${foodItem.replace('_', ' ')}.`);
+                    form.reset();
+                } else {
+                    throw new Error('Inventory sync failed.');
+                }
+            } catch (error) {
+                showAlert('error', 'Order Failed', 'Could not process the order. Please try again.');
+            } finally {
+                // Reset loading state
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+                submitText.textContent = 'Place Order';
+                submitSpinner.classList.add('hidden');
+            }
+        });
+
+        // Clear error on input
+        ['customerName', 'foodItem', 'amount'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                const input = document.getElementById(id);
+                const error = document.getElementById(`${id}-error`);
+                if (!error.classList.contains('hidden')) {
+                     input.classList.remove('border-error', 'focus:ring-error', 'focus:border-error');
+                     input.classList.add('border-outline-variant', 'focus:ring-primary', 'focus:border-primary');
+                     error.classList.add('hidden');
+                }
+            });
+        });
+
+    </script>
+</body></html>
